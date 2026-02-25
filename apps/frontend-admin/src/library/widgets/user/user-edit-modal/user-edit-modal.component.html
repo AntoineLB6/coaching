@@ -1,0 +1,50 @@
+<form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
+    <nz-form-item>
+        <nz-form-label nzRequired>Rôle</nz-form-label>
+        <nz-form-control nzErrorTip="Choisissez un rôle">
+            <nz-select
+                formControlName="role"
+                nzPlaceHolder="Rôle"
+                nzAllowClear="false">
+                @for (opt of roleOptions; track opt.value) {
+                    <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+                }
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label>Type d'abonnement</nz-form-label>
+        <nz-form-control>
+            <nz-select
+                formControlName="type"
+                nzPlaceHolder="Abonnement"
+                nzAllowClear="true">
+                @for (opt of subscriptionOptions; track opt.value) {
+                    <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+                }
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label>Ajouter des crédits</nz-form-label>
+        <nz-form-control nzErrorTip="Nombre positif ou zéro">
+            <nz-input-number
+                formControlName="addCredits"
+                [nzMin]="0"
+                [nzStep]="1"
+                nzPlaceHolder="0" />
+        </nz-form-control>
+        <span class="text-muted">Laisser vide ou 0 pour ne pas modifier le solde.</span>
+    </nz-form-item>
+
+    <div class="d-flex justify-content-end gap-2">
+        <button nz-button type="button" (click)="cancel()" [disabled]="saving">
+            Annuler
+        </button>
+        <button nz-button nzType="primary" type="submit" [nzLoading]="saving">
+            Enregistrer
+        </button>
+    </div>
+</form>

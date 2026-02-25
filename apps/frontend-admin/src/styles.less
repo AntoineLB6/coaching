@@ -1,0 +1,449 @@
+/* Global styles - Frontend Admin */
+@import '../../../node_modules/ng-zorro-antd/ng-zorro-antd.less';
+@import '../../../node_modules/angular-calendar/css/angular-calendar.css';
+
+@import './style-variables.less';
+
+// Bootstrap : .btn-primary définit --bs-btn-* en bleu sur le sélecteur, donc on surcharge ici en vert
+:root {
+    --bs-primary: @primary;
+    --bs-primary-rgb: 122, 143, 107;
+}
+.btn-primary,
+.btn.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: @primary;
+    --bs-btn-border-color: @primary;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: @primary-hover;
+    --bs-btn-hover-border-color: @primary-hover;
+    --bs-btn-focus-shadow-rgb: 122, 143, 107;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: @primary-active;
+    --bs-btn-active-border-color: @primary-active;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: @primary;
+    --bs-btn-disabled-border-color: @primary;
+    background-color: @primary !important;
+    border-color: @primary !important;
+    color: #fff !important;
+    &:hover:not(:disabled) {
+        background-color: @primary-hover !important;
+        border-color: @primary-hover !important;
+        color: #fff !important;
+    }
+    &:active:not(:disabled),
+    &.active {
+        background-color: @primary-active !important;
+        border-color: @primary-active !important;
+        color: #fff !important;
+    }
+}
+
+// Bootstrap : .btn-outline-primary en vert (bordure + texte vert, hover rempli vert)
+.btn-outline-primary,
+.btn.btn-outline-primary {
+    --bs-btn-color: @primary;
+    --bs-btn-border-color: @primary;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: @primary;
+    --bs-btn-hover-border-color: @primary;
+    --bs-btn-focus-shadow-rgb: 122, 143, 107;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: @primary-active;
+    --bs-btn-active-border-color: @primary-active;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: @primary;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: @primary;
+    --bs-gradient: none;
+    color: @primary !important;
+    border-color: @primary !important;
+    background-color: transparent !important;
+    &:hover:not(:disabled) {
+        color: #fff !important;
+        background-color: @primary !important;
+        border-color: @primary !important;
+    }
+    &:active:not(:disabled),
+    &.active {
+        color: #fff !important;
+        background-color: @primary-active !important;
+        border-color: @primary-active !important;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Inter', sans-serif;
+    font-weight: 400;
+    background-color: @bg-main !important;
+    color: @text-main;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// Boutons
+.ant-btn {
+    border-radius: @border-radius-button;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    
+    &.ant-btn-primary {
+        background: @primary;
+        border-color: @primary;
+        color: #FFFFFF;
+        
+        &:hover:not(:disabled) {
+            background: @primary-hover;
+            border-color: @primary-hover;
+            transform: translateY(-1px);
+            box-shadow: @box-shadow-card;
+        }
+        
+        &:active:not(:disabled) {
+            background: @primary-active;
+            border-color: @primary-active;
+        }
+    }
+    
+    &.ant-btn-default {
+        background: @bg-card;
+        border-color: @border-light;
+        color: @text-main;
+        
+        &:hover:not(:disabled) {
+            background: @bg-soft;
+            border-color: @primary;
+            color: @primary;
+        }
+    }
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.required-tip {
+    color: @error;
+}
+
+// Cartes et conteneurs
+.card {
+    background: @bg-card;
+    border: 1px solid @border-light;
+    border-radius: @border-radius-card;
+    padding: @spacing-lg;
+    box-shadow: @box-shadow-base;
+    transition: all 0.2s ease;
+    
+    &:hover {
+        box-shadow: @box-shadow-card;
+    }
+}
+
+// Appointement items dans le calendrier
+.appointement-item {
+    color: @text-main;
+    padding: 6px 10px;
+    border-radius: @border-radius-base;
+    box-shadow: @box-shadow-base;
+    font-size: 12px;
+    width: 100%;
+    white-space: nowrap;
+    background: fade(@secondary, 15%);
+    border-left: 3px solid @secondary;
+    border-right: 1px solid @border-color-light;
+    border-top: 1px solid @border-color-light;
+    border-bottom: 1px solid @border-color-light;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin-bottom: 2px;
+
+    &:hover {
+        background: fade(@secondary, 25%);
+        box-shadow: @box-shadow-card;
+        transform: translateX(2px);
+    }
+
+    .d-flex {
+        justify-content: space-between;
+        align-items: center;
+
+        span {
+            color: @text-main;
+
+            &:last-child {
+                color: @text-muted;
+                font-size: 11px;
+            }
+        }
+    }
+
+    // RDV en primary (fond vert #7A8F6B, texte blanc, bordure gauche plus claire)
+    &.appointement-item--primary {
+        color: #ffffff;
+        border-right-color: fade(#000, 0.08);
+        border-top-color: fade(#000, 0.08);
+        border-bottom-color: fade(#000, 0.08);
+
+        &:hover {
+            background: @primary-hover;
+            box-shadow: @box-shadow-card;
+            transform: translateX(2px);
+        }
+
+        .d-flex span {
+            color: #ffffff;
+
+            &:last-child {
+                color: rgba(255, 255, 255, 0.9);
+                font-size: 11px;
+            }
+        }
+    }
+}
+
+// Layouts
+.ant-layout,
+.ant-layout-sider,
+.ant-layout-header,
+.ant-layout-content {
+    background: transparent !important;
+}
+
+.ant-menu-horizontal {
+    border-bottom: none;
+}
+
+.ant-menu-vertical {
+    border: none;
+}
+
+// Inputs et formulaires
+.ant-input,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker {
+    border-radius: @border-radius-button;
+    border-color: @border-light;
+    background: @bg-card;
+    color: @text-main;
+    
+    &:hover {
+        border-color: @primary;
+    }
+    
+    &:focus,
+    &.ant-input-focused,
+    &.ant-picker-focused {
+        border-color: @primary;
+        box-shadow: 0 0 0 3px fade(@primary, 15%);
+    }
+}
+
+// Tables
+.ant-table {
+    background: @bg-card;
+    border-radius: @border-radius-card;
+    border: 1px solid @border-color-light;
+    overflow: hidden;
+    
+    .ant-table-thead > tr > th {
+        background: @bg-soft;
+        color: @text-main;
+        font-weight: 600;
+        border-bottom: 1px solid @border-light;
+        padding: @spacing-md @spacing-lg;
+    }
+    
+    .ant-table-tbody > tr {
+        background: @bg-card;
+        transition: all 0.2s ease;
+        
+        > td {
+            border-bottom: 1px solid @border-color-light;
+            padding: @spacing-md @spacing-lg;
+            color: @text-main;
+        }
+        
+        &:hover > td {
+            background: @bg-soft;
+        }
+        
+        &:last-child > td {
+            border-bottom: none;
+        }
+    }
+    
+    .ant-table-container {
+        border: none;
+    }
+}
+
+// Badges et tags
+.ant-badge-status-dot {
+    width: 8px;
+    height: 8px;
+}
+
+.ant-tag {
+    border-radius: @border-radius-base;
+    border: 1px solid @border-light;
+    background: @bg-soft;
+    color: @text-secondary;
+}
+
+.cal-cell-top:focus-visible, .cal-cell:focus-visible {
+    outline: 2px solid @primary;
+    outline-offset: -2px;
+}
+
+// Styles pour angular-calendar
+cal-month-view,
+cal-week-view,
+cal-day-view {
+    background: @bg-card;
+    border-radius: @border-radius-card;
+    box-shadow: @box-shadow-base;
+    border: 1px solid @border-color-light;
+    overflow: hidden;
+
+
+    .cal-header {
+        background: @bg-soft;
+        border-bottom: 1px solid @border-light;
+        padding: @spacing-sm 0;
+        
+        .cal-cell {
+            color: @text-main;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+            padding: @spacing-xs;
+        }
+    }
+    
+    .cal-day-cell {
+        border-color: @border-color-light;
+        color: @text-main;
+        background: @bg-card;
+        transition: all 0.2s ease;
+
+        // Clic / focus : plus de bleu, on garde les couleurs de l'app
+        &:focus,
+        &:focus-visible,
+        &:focus-within {
+            border-color: @primary;
+            background: @bg-soft;
+            box-shadow: 0 0 0 2px fade(@primary, 25%);
+        }
+        // Case "ouverte" (clic) : fond doux beige, bordure verte légère au lieu de gris/bleu
+        &.cal-open {
+            background: @bg-soft !important;
+            border-color: fade(@primary, 30%) !important;
+            box-shadow: 0 0 0 1px fade(@primary, 20%);
+        }
+
+        &.cal-today {
+            background: fade(@primary, 8%);
+            border-color: fade(@primary, 20%);
+
+            .cal-day-number {
+                color: @primary;
+                font-weight: 700;
+            }
+        }
+
+        &:hover {
+            background: @bg-soft;
+            border-color: @border-light;
+        }
+
+        &.cal-past {
+            .cal-day-number {
+                color: @text-muted;
+            }
+        }
+
+        &.cal-future {
+            .cal-day-number {
+                color: @text-main;
+            }
+        }
+    }
+    
+    .cal-day-badge {
+        background: @primary;
+        color: #FFFFFF;
+        border-radius: 50%;
+        font-weight: 600;
+        font-size: 10px;
+        min-width: 18px;
+        height: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .cal-day-number {
+        color: @text-main;
+        font-weight: 500;
+        font-size: 14px;
+    }
+    
+    .cal-events {
+        margin-top: 4px;
+    }
+    
+    .cal-event {
+        background: fade(@secondary, 15%);
+        border-left: 3px solid @secondary;
+        color: @text-main;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 11px;
+        margin-bottom: 2px;
+        transition: all 0.2s ease;
+        
+        &:hover {
+            background: fade(@secondary, 25%);
+            transform: translateX(2px);
+        }
+    }
+    
+    .cal-hour {
+        border-color: @border-color-light;
+        color: @text-main;
+        
+        &.cal-hour-odd {
+            background: @bg-soft;
+        }
+    }
+    
+    .cal-time {
+        color: @text-muted;
+        font-size: 12px;
+    }
+    
+    .cal-event-title {
+        color: @text-main;
+        font-weight: 500;
+    }
+}
+
+// Vue semaine : surcharge .cal-week-view .cal-event (lib met color: #1e90ff)
+.cal-week-view .cal-event {
+    color: #ffffff !important;
+    background-color: @primary !important;
+    border-color: @primary !important;
+}
+.cal-week-view .cal-event .cal-event-title {
+    color: #ffffff !important;
+}

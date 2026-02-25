@@ -1,0 +1,49 @@
+<div class="calendar-container">
+    <div class="calendar-header">
+        <button
+            nz-button
+            nzType="text"
+            nzShape="circle"
+            class="nav-button"
+            (click)="previousMonth()">
+            <span nz-icon nzType="left" nzTheme="outline"></span>
+        </button>
+        <h3 class="month-year-label">{{ monthYearLabel }}</h3>
+        <button
+            nz-button
+            nzType="text"
+            nzShape="circle"
+            class="nav-button"
+            (click)="nextMonth()">
+            <span nz-icon nzType="right" nzTheme="outline"></span>
+        </button>
+    </div>
+
+    <table class="calendar">
+        <thead>
+            <tr>
+                @for (day of weekDays; track $index) {
+                <th class="week-day-header">{{ day }}</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @for (week of weeks; track $index) {
+            <tr>
+                @for (date of week; track date.getTime()) {
+                <td>
+                    <button
+                        class="calendar-day"
+                        [class.selected]="isSelected(date)"
+                        [class.not-current-month]="!isCurrentMonth(date)"
+                        [class.today]="isToday(date)"
+                        (click)="selectDate(date)">
+                        <span>{{ date.getDate() }}</span>
+                    </button>
+                </td>
+                }
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

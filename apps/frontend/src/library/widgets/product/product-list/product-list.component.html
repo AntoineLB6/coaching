@@ -1,0 +1,10 @@
+<nz-list>
+    @for (item of products; track $index) {
+        <nz-list-item>
+            <div class="item-content">
+                <div class="item-name">{{ item.productName }}</div>
+                <div class="item-price">{{ item.amount }}</div>
+            </div>
+        </nz-list-item>
+    }
+</nz-list>

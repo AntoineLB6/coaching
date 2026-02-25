@@ -1,0 +1,20 @@
+<div class="audio-button-container">
+    <svg class="progress-ring" viewBox="0 0 60 60">
+        <circle
+            class="progress-ring__circle"
+            stroke="#1890ff"
+            stroke-width="6"
+            fill="transparent"
+            r="23"
+            cx="30"
+            cy="30"
+            [attr.stroke-dasharray]="dashArray"
+            [attr.stroke-dashoffset]="dashOffset" />
+    </svg>
+
+    <div class="btn-container">
+        <button nz-button nzShape="circle" nzType="default" nzSize="large" class="audio-btn" (click)="togglePlay()">
+            <nz-icon [nzType]="isPlaying ? 'pause-circle' : 'play-circle'" nzTheme="outline"></nz-icon>
+        </button>
+    </div>
+</div>

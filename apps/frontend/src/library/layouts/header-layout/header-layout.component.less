@@ -1,0 +1,278 @@
+@import '../../../style-variables.less';
+
+:host {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 2rem;
+    
+    .logo {
+        display: flex;
+        flex-direction: column;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: @text-main;
+        line-height: 1.2;
+        
+        .logo-line-1 {
+            font-size: 14px;
+            font-weight: 400;
+        }
+        
+        .logo-line-2 {
+            font-size: 14px;
+            font-weight: 400;
+            padding-left: 0.5rem;
+        }
+    }
+    
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        
+        .discover-link {
+            color: @text-main;
+            text-decoration: none;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            transition: color 0.2s;
+            
+            &:hover {
+                color: @primary;
+            }
+        }
+        
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: @text-main;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s;
+            
+            &:hover {
+                color: @primary;
+            }
+        }
+    }
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    opacity: 0;
+    animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 320px;
+    background: @bg-card;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 2rem;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.08);
+    line-height: 40px;
+
+    &.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-header {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 1.5rem;
+
+        .close-menu {
+            background: none;
+            border: none;
+            color: @text-main;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s;
+            text-transform: none;
+
+            &:hover {
+                color: @primary;
+            }
+        }
+    }
+
+    .sidebar-body {
+        flex: 1;
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    .menu-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+
+        li {
+            a {
+                display: block;
+                color: @text-main;
+                text-decoration: none;
+                font-size: 18px;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                padding: 0.5rem 0;
+                transition: color 0.2s;
+                font-weight: 500;
+
+                &:hover {
+                    color: @primary;
+                }
+            }
+
+            &.sub-item {
+                a {
+                    color: @text-secondary;
+                    font-size: 14px;
+                    padding-left: 1rem;
+                }
+            }
+        }
+    }
+
+    .sidebar-footer {
+        flex-shrink: 0;
+        padding-top: 1.5rem;
+        margin-top: 1rem;
+        border-top: 1px solid @border-light;
+    }
+
+    .sidebar-login {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.85rem 1.25rem;
+        background: @primary;
+        color: #ffffff;
+        border-radius: @border-radius-button;
+        font-size: 0.95rem;
+        font-weight: 600;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border: none;
+
+        .anticon {
+            font-size: 1rem;
+        }
+
+        &:hover {
+            background: @primary-hover;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: @box-shadow-card;
+        }
+    }
+
+    .sidebar-account {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.9rem 1rem;
+        background: @bg-soft;
+        border-radius: @border-radius-card;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.2s ease;
+        border: 1px solid @border-light;
+
+        &:hover {
+            background: @bg-main;
+            border-color: @primary;
+            box-shadow: @box-shadow-base;
+        }
+    }
+
+    .sidebar-account-avatar {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: @primary;
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: 0.02em;
+    }
+
+    .sidebar-account-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .sidebar-account-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: @text-main;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sidebar-account-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: @text-secondary;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+        .anticon {
+            font-size: 0.85rem;
+        }
+    }
+
+    .sidebar-account-chevron {
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        color: @text-muted;
+    }
+}

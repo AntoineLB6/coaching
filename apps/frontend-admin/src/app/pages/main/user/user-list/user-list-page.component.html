@@ -1,0 +1,17 @@
+<spr-main-title [label]="'Utilisateurs'" />
+
+<div class="toolbar">
+    <input
+        nz-input
+        [formControl]="searchControl"
+        placeholder="Rechercher par nom ou prénom"
+        class="search-input" />
+</div>
+
+<div class="table-wrapper">
+    @if (loading) {
+        <div class="loading">Chargement...</div>
+    } @else {
+        <spr-user-table [users]="users" (editUser)="openEditModal($event)" />
+    }
+</div>

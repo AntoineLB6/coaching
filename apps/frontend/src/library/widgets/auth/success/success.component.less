@@ -1,0 +1,47 @@
+@login-color: rgba(255, 255, 255, 0.618);
+@register-color: rgba(255, 255, 255, 0.818);
+
+:host {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    h2 {
+        color: @login-color !important;
+        margin-bottom: 1rem;
+        font-size: 2rem;
+    }
+
+    span {
+        color: @register-color;
+        display: block;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .success-actions {
+        margin-top: 1rem;
+    }
+
+    .success-button {
+        padding: 0.75rem 2rem;
+        background-color: rgba(255, 255, 255, 0.476);
+        border: 2px solid rgba(255, 255, 255, 0.79) !important;
+        color: rgba(255, 255, 255, 0.9);
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.65);
+            color: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+    }
+}

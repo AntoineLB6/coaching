@@ -1,0 +1,33 @@
+<div class="header-row">
+    <div class="spr-app-logo">
+        <img src="public/app-logo.png" height="70px" alt="Logo" />
+    </div>
+    <div class="header-actions">
+        <ul nz-menu nzMode="horizontal">
+            <li nz-submenu [nzTitle]="titleTemplate" [nzTriggerSubMenuAction]="'click'" [nzPlacement]="'bottomRight'">
+                <ul>
+                    <li nz-menu-item>
+                        <spr-logout sprPreventDefault></spr-logout>
+                    </li>
+                </ul>
+            </li>
+            <ng-template #titleTemplate>
+                <div class="user-card">
+                    <div class="user-card__avatar">
+                        <span nz-icon nzType="user" nzTheme="outline"></span>
+                    </div>
+                    <div class="user-card__info">
+                        @if (user) {
+                            <span class="user-card__name">{{ user.firstName }} {{ user.lastName }}</span>
+                            <span class="user-card__role">{{ getRoleLabel(user.role) }}</span>
+                        } @else {
+                            <span class="user-card__name">—</span>
+                            <span class="user-card__role">—</span>
+                        }
+                    </div>
+                    <span nz-icon nzType="down" nzTheme="outline" class="user-card__chevron"></span>
+                </div>
+            </ng-template>
+        </ul>
+    </div>
+</div>

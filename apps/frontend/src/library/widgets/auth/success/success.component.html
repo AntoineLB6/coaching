@@ -1,0 +1,13 @@
+@if (action === 'register') {
+    <h2>Inscription réussie</h2>
+    <span>Votre inscription a bien été prise en compte. Vous allez être redirigé vers l'accueil.</span>
+} @else {
+    <h2>Connexion réussie</h2>
+    <span>Vous êtes maintenant connecté. Vous allez être redirigé vers l'accueil.</span>
+}
+
+<div class="success-actions">
+    <button type="button" class="success-button" (click)="goHome()">
+        Aller à l'accueil
+    </button>
+</div>    

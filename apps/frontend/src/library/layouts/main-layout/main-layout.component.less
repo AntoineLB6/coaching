@@ -1,0 +1,27 @@
+@import '../../../style-variables.less';
+
+.spr-main-layout {
+    height: 100vh;
+    background-color: @bg-main;
+    color: @text-main;
+    display: flex;
+    flex-direction: column;
+
+    .spr-header {
+        margin: 0;
+        background: @bg-main;
+        color: @text-main;
+        padding: 0;
+        border-radius: 0;
+        height: auto;
+        min-height: 80px;
+        border-bottom: 1px solid @border-light;
+    }
+
+    .spr-content {
+        padding: 0;
+        background: @bg-main;
+        overflow-y: auto;
+        flex: 1;
+    }
+}

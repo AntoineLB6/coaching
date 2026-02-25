@@ -1,0 +1,80 @@
+<form
+    class="user-profile-form-fields"
+    nz-form
+    nzLayout="vertical"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()">
+    @if (!hideTitle) {
+        <h2 class="profile-form-title">Profil</h2>
+    }
+
+    <div class="row">
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="label">Prénom</nz-form-label>
+                <nz-form-control>
+                    <input
+                        required
+                        nz-input
+                        id="firstName"
+                        placeholder="Votre prénom"
+                        formControlName="firstName" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="label">Nom</nz-form-label>
+                <nz-form-control>
+                    <input
+                        required
+                        nz-input
+                        id="lastName"
+                        placeholder="Votre nom"
+                        formControlName="lastName" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="label">Email</nz-form-label>
+                <nz-form-control [nzErrorTip]="emailError">
+                    <input
+                        required
+                        nz-input
+                        id="email"
+                        type="email"
+                        placeholder="vous@exemple.fr"
+                        formControlName="email" />
+                    <ng-template
+                        #emailError
+                        let-control>
+                        <div class="error-tip">@if (control.errors?.['email']) { E-mail invalide } @if (control.errors?.['required']) { Veuillez saisir votre e-mail }</div>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        @if (errorMessage) {
+            <div class="col-12">
+                <div class="error">
+                    {{ errorMessage }}
+                </div>
+            </div>
+        }
+        <div class="col-12">
+            <button
+                class="register-button profile-submit-btn"
+                nz-button
+                nzType="primary"
+                type="submit"
+                [disabled]="loading">
+                @if (loading) {
+                    <span nz-icon nzType="loading" nzTheme="outline"></span>
+                    Enregistrement…
+                } @else {
+                    Sauvegarder
+                }
+            </button>
+        </div>
+    </div>
+</form>

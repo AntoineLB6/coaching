@@ -1,0 +1,36 @@
+<nz-table #basicTable [nzData]="products" [nzShowPagination]="products.length > 10">
+    <thead>
+        <tr>
+            <th scope="col" nzWidth="80px">Image</th>
+            <th scope="col">Nom</th>
+            <th scope="col" nzWidth="120px">Prix</th>
+            <th scope="col" nzWidth="100px">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (data of basicTable.data; track $index) {
+        <tr>
+            <td>
+                @if (getImageUrl(data)) {
+                <img [src]="getImageUrl(data)" alt="Product" class="product-image" />
+                } @else {
+                <div class="no-image">
+                    <span nz-icon nzType="picture" nzTheme="outline"></span>
+                </div>
+                }
+            </td>
+            <td>{{ data.productName }}</td>
+            <td>{{ data.amount | currency:'EUR' }}</td>
+            <td>
+                <button 
+                    nz-button 
+                    nzType="text" 
+                    nzShape="circle"
+                    (click)="editProduct(data, $event)">
+                    <span nz-icon nzType="edit" nzTheme="outline"></span>
+                </button>
+            </td>
+        </tr>
+        }
+    </tbody>
+</nz-table>

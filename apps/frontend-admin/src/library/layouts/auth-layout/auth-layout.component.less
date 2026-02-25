@@ -1,0 +1,45 @@
+@import '../../../style-variables.less';
+
+.auth-layout {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    background: @background-beige;
+    position: relative;
+    overflow: hidden;
+
+    // Optionnel: garder l'image de fond si elle existe, sinon utiliser le beige
+    background-image: url('/public/auth-bg.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    
+    // Overlay pour assombrir légèrement l'image si elle existe
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(232, 229, 223, 0.85); // Overlay beige pour unifier
+        z-index: 0;
+    }
+
+    .auth-area {
+        width: 40%;
+        min-width: 400px;
+        margin-left: 50%; 
+        margin-right: auto; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+        border-inline: 1px solid @border-color;
+        background-color: @card-bg;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: @box-shadow-card;
+    }
+}

@@ -1,0 +1,29 @@
+<div class="confirm-book-modal confirm-book-modal--enter">
+    <div class="confirm-book-modal__icon">
+        <span nz-icon nzType="calendar" nzTheme="outline"></span>
+    </div>
+    <p class="confirm-book-modal__title">Confirmer la réservation</p>
+    <p class="confirm-book-modal__intro">Vous êtes sur le point de réserver ce créneau. Un crédit sera débité.</p>
+    <div class="confirm-book-modal__summary">
+        <div class="summary-row">
+            <span nz-icon nzType="fire" nzTheme="outline"></span>
+            <strong>{{ typeLabel }}</strong>
+        </div>
+        <div class="summary-row">
+            <span nz-icon nzType="clock-circle" nzTheme="outline"></span>
+            <span>{{ dateLabel }} · {{ timeRange }}</span>
+        </div>
+        <div class="summary-row">
+            <span nz-icon nzType="user" nzTheme="outline"></span>
+            <span>{{ coachName }}</span>
+        </div>
+    </div>
+    <div class="confirm-book-modal__actions">
+        <button nz-button nzType="default" (click)="cancel()">
+            Annuler
+        </button>
+        <button nz-button nzType="primary" (click)="confirm()">
+            Confirmer la réservation
+        </button>
+    </div>
+</div>

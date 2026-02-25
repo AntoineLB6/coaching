@@ -1,0 +1,86 @@
+@register-color: rgba(255, 255, 255, 0.618);
+@input-height: 48px;
+@input-padding: 12px 20px;
+@input-radius: 30px;
+
+:host {
+    ::ng-deep .ant-form-vertical .ant-form-item-label > label {
+        color: @register-color !important;
+        margin-left: 20px !important;
+    }
+}
+
+form {
+
+    h2 {
+        color: @register-color !important;
+    }
+
+    input {
+        color: @register-color !important;
+        width: 100%;
+        height: @input-height;
+        padding: @input-padding;
+        border-radius: @input-radius;
+        background-color: rgba(255, 255, 255, 0.13);
+        border: 2px solid rgba(255, 255, 255, 0.187);
+        box-sizing: border-box;
+
+        &::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+        }
+    }
+
+    .register-button,
+    .auth-submit-button {
+        width: 100%;
+        height: @input-height;
+        padding: @input-padding;
+        border-radius: @input-radius;
+        background-color: rgba(255, 255, 255, 0.476);
+        border: 2px solid rgba(255, 255, 255, 0.79) !important;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 600;
+        box-sizing: border-box;
+
+        &:hover:not(:disabled) {
+            background-color: rgba(255, 255, 255, 0.55);
+            color: rgba(255, 255, 255, 0.95);
+        }
+    }
+
+    .error-tip {
+        margin-left: 20px;
+    }
+
+    a {
+        position: relative;
+        color: @register-color;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: @register-color;
+            transition: width 0.25s ease;
+        }
+
+        &:hover {
+            color: darken(@register-color, 15%);
+            &::after {
+                width: 100%;
+            }
+        }
+    }
+
+    .error {
+        font-weight: 400;
+        margin: 0 20px 10px 0;
+        color: red;
+    }
+}

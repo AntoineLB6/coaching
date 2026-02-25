@@ -1,0 +1,75 @@
+<a routerLink="/home" class="back-to-home">
+    <span nz-icon nzType="left" nzTheme="outline"></span>
+    Revenir à l'accueil
+</a>
+
+<form
+    nz-form
+    nzLayout="vertical"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()">
+    <h2>Connexion</h2>
+
+    <div class="row">
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="register-label">Email</nz-form-label>
+                <nz-form-control [nzErrorTip]="emailError">
+                    <input
+                        required
+                        nz-input
+                        id="email"
+                        type="email"
+                        formControlName="email" />
+                    <ng-template
+                        #emailError
+                        let-control>
+                        <div class="error-tip">@if (control.errors?.['email']) { E-mail invalide ! } @if (control.errors?.['required']) { Veuillez saisir votre E-mail! }</div>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="register-label">Mot de passe</nz-form-label>
+                <nz-form-control>
+                    <input
+                        required
+                        nz-input
+                        id="password"
+                        type="password"
+                        formControlName="password" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        @if (errorMessage) {
+        <div class="error">
+            {{ errorMessage }}
+        </div>
+        }
+        <div class="col-12 flex-column">
+            <button
+                class="auth-submit-button"
+                nz-button
+                nzType="primary"
+                type="submit"
+                [disabled]="loading">
+                Connexion
+            </button>
+        </div>
+        <div class="col-12 d-flex flex-column align-items-end gap-2 mt-3">
+            <div class="d-flex gap-1">
+                <span>Vous n'avez pas de compte ?</span>
+                <a
+                    [routerLink]="['/auth', 'register']"
+                    [queryParams]="getQueryParams()"
+                    >Créer un compte</a
+                >
+            </div>
+            <a
+                [routerLink]="['/auth', 'forgot-password']"
+                >Mot de passe oublié</a
+            >
+        </div>
+    </div>
+</form>

@@ -1,0 +1,22 @@
+{
+    "welcome": {
+        "subject": "Bienvenue {{name}} !",
+        "text": "Bonjour {{name}}, merci de t'être inscrit le {{date}}.",
+        "html": "<p>Bonjour <b>{{name}}</b>,</p><p>Merci de t'être inscrit le {{date}} 🚀</p>"
+    },
+    "resetPassword": {
+        "subject": "Réinitialisation de ton mot de passe",
+        "text": "Salut {{name}}, clique sur ce lien pour réinitialiser ton mot de passe : {{resetLink}}",
+        "html": "<p>Salut <b>{{name}}</b>,</p><p><a href='{{resetLink}}'>Clique ici</a> pour réinitialiser ton mot de passe.</p><p>Ce lien expire dans 15 minutes.</p>"
+    },
+    "appointementCancelled": {
+        "subject": "Annulation du cours du {{date}}",
+        "text": "Bonjour {{firstName}}, le cours du {{date}} à {{time}} ({{typeName}}) a été annulé.",
+        "html": "<p>Bonjour <b>{{firstName}}</b>,</p><p>Le cours du <b>{{date}}</b> à <b>{{time}}</b> (<b>{{typeName}}</b>) a été annulé.</p><p>Cordialement,</p>"
+    },
+    "participationCancelled": {
+        "subject": "Annulation de réservation – {{userName}} – {{date}}",
+        "text": "Un participant ({{userName}}, {{userEmail}}) a annulé sa réservation pour le cours du {{date}} à {{time}} ({{typeName}}). Une place est à nouveau disponible.",
+        "html": "<p>Un participant a annulé sa réservation.</p><p><b>Participant :</b> {{userName}} ({{userEmail}})</p><p><b>Cours :</b> {{date}} à {{time}} – {{typeName}}</p><p>Une place est à nouveau disponible.</p>"
+    }
+}

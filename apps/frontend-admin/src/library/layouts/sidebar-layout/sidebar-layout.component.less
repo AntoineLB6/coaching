@@ -1,0 +1,56 @@
+@import '../../../style-variables.less';
+
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: @text-main;
+    font-size: 14px;
+    font-weight: 500;
+
+    .ant-menu {
+        background: transparent;
+        border: none;
+        
+        .ant-menu-item {
+            border-radius: @border-radius-base !important;
+            margin: 4px 0;
+            height: 40px;
+            line-height: 40px;
+            transition: all 0.2s ease;
+            
+            .anticon {
+                margin-right: @spacing-sm;
+                font-size: 16px;
+                transition: all 0.2s ease;
+            }
+        }
+
+        .ant-menu-item:hover {
+            background: @menu-item-hover-bg;
+            color: @primary;
+        }
+
+        .ant-menu-item-selected:hover,
+        .ant-menu-item-selected {
+            background: @menu-item-active-bg;
+            color: #ffffff;
+            font-weight: 600;
+            
+            .anticon {
+                color: #ffffff;
+            }
+        }
+    }
+
+    ::ng-deep .ant-menu-title-content {
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+}
+
+:host ::ng-deep .ant-menu-item,
+:host ::ng-deep .ant-menu-item-selected,
+:host ::ng-deep .ant-menu-item-group-title {
+    transition: all 0.2s ease;
+}

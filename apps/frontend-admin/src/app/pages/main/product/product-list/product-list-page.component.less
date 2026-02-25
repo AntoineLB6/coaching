@@ -1,0 +1,46 @@
+@import '../../../../../style-variables.less';
+
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100%;
+}
+
+.tabs-container {
+    margin-top: @spacing-lg;
+    
+    ::ng-deep {
+        .ant-tabs-nav {
+            margin-bottom: @spacing-lg;
+            
+            &::before {
+                border-bottom-color: @border-color-light;
+            }
+        }
+        
+        .ant-tabs-tab {
+            background: @bg-soft;
+            border-color: @border-color-light;
+            color: @text-secondary;
+            transition: all 0.2s ease;
+            
+            &:hover {
+                color: @text-dark;
+            }
+            
+            &.ant-tabs-tab-active {
+                background: @card-bg;
+                border-bottom-color: @card-bg;
+                
+                .ant-tabs-tab-btn {
+                    color: @primary;
+                    font-weight: 600;
+                }
+            }
+        }
+        
+        .ant-tabs-content-holder {
+            background: transparent;
+        }
+    }
+}

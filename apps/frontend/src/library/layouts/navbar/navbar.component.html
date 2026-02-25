@@ -1,0 +1,28 @@
+<ul
+    nz-menu
+    nzMode="horizontal">
+    <li
+        nz-menu-item
+        nzMatchRouter
+        nzMatchRouterExact
+        [routerLink]="'/rdv'">
+        <nz-icon nzType="mail" />
+        <span class="d-none d-md-inline-block">RDV</span>
+    </li>
+    <li
+        nz-menu-item
+        nzMatchRouter
+        nzMatchRouterExact
+        [routerLink]="'/about'">
+        <nz-icon nzType="appstore" />
+        <span class="d-none d-md-inline-block">About</span>
+    </li>
+    <li
+        nz-menu-item
+        nzMatchRouter
+        nzMatchRouterExact
+        [routerLink]="'/contact'">
+        <nz-icon nzType="appstore" />
+        <span class="d-none d-md-inline-block">Contact</span>
+    </li>
+</ul>

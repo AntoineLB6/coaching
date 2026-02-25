@@ -1,0 +1,79 @@
+<div class="my-courses-page">
+    <header class="page-header">
+        <h1 class="page-title">Mes prochains cours</h1>
+        <p class="page-subtitle">Retrouvez ici les créneaux que vous avez réservés</p>
+    </header>
+
+    @if (!authService.isAuthenticated()) {
+        <div class="auth-prompt">
+            <span nz-icon nzType="calendar" nzTheme="outline" class="auth-prompt-icon"></span>
+            <h2 class="auth-prompt-title">Vos prochains cours</h2>
+            <p class="auth-prompt-text">Connectez-vous ou créez un compte pour voir et gérer vos réservations.</p>
+            <div class="auth-prompt-actions">
+                <a routerLink="/auth/login" class="cta-btn cta-btn--primary">Se connecter</a>
+                <a routerLink="/auth/register" class="cta-btn cta-btn--secondary">Créer un compte</a>
+            </div>
+        </div>
+    } @else if (loading) {
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <p>Chargement de vos cours...</p>
+        </div>
+    } @else if (upcomingCourses.length === 0) {
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <span nz-icon nzType="calendar" nzTheme="outline"></span>
+            </div>
+            <h2>Aucun cours à venir</h2>
+            <p>Vous n’avez pas encore de réservation. Réservez un créneau sur le planning.</p>
+            <a routerLink="/appointement" class="cta-btn">Voir le planning</a>
+        </div>
+    } @else {
+        <div class="courses-list">
+            @for (item of upcomingCourses; track getId(item.appointement); let i = $index) {
+                <article
+                    class="course-card"
+                    [style.animation-delay]="(80 * i) + 'ms'">
+                    <div class="course-card__accent"></div>
+                    <div class="course-card__content">
+                        <div class="course-card__header">
+                            <span class="course-card__type">{{ getTypeName(item.appointement.type) }}</span>
+                            <span class="course-card__date">{{ formatDate(item.appointement.startDate) }}</span>
+                        </div>
+                        <div class="course-card__meta">
+                            <span class="meta-item">
+                                <span nz-icon nzType="clock-circle" nzTheme="outline"></span>
+                                {{ formatTime(item.appointement.startDate) }} – {{ formatTime(item.appointement.endDate) }}
+                            </span>
+                            <span class="meta-item">
+                                <span nz-icon nzType="user" nzTheme="outline"></span>
+                                {{ getCoachName(item.appointement.coach) }}
+                            </span>
+                        </div>
+                        <div class="course-card__actions">
+                            <button
+                                type="button"
+                                class="course-card__cancel-btn"
+                                [disabled]="cancelLoadingId === getId(item.participation)"
+                                (click)="cancelParticipation(item.participation)">
+                                @if (cancelLoadingId === getId(item.participation)) {
+                                    Annulation…
+                                } @else {
+                                    <span nz-icon nzType="close-circle" nzTheme="outline"></span>
+                                    Annuler ma réservation
+                                }
+                            </button>
+                        </div>
+                    </div>
+                    <span nz-icon nzType="right" nzTheme="outline" class="course-card__chevron"></span>
+                </article>
+            }
+        </div>
+        <div class="page-footer">
+            <a routerLink="/appointement" class="link-secondary">
+                <span nz-icon nzType="calendar" nzTheme="outline"></span>
+                Réserver un autre créneau
+            </a>
+        </div>
+    }
+</div>

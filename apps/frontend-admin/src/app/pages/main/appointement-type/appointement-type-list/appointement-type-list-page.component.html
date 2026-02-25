@@ -1,0 +1,6 @@
+<spr-main-title
+    [label]="'Types de cours'"
+    [btnLabel]="'Ajouter un type'"
+    [showButton]="true"
+    (btnClick)="openModal()" />
+<spr-appointement-type-table (editAppointementType)="openModal($event)" />

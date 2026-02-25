@@ -1,0 +1,29 @@
+@import '../../../../../style-variables.less';
+
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100%;
+}
+
+.toolbar {
+    margin-top: @spacing-lg;
+    margin-bottom: @spacing-md;
+    display: flex;
+    align-items: center;
+    gap: @spacing-sm;
+
+    .search-input {
+        max-width: 360px;
+    }
+}
+
+.table-wrapper {
+    margin-top: @spacing-md;
+
+    .loading {
+        padding: @spacing-xl;
+        text-align: center;
+        color: @text-secondary;
+    }
+}

@@ -1,0 +1,166 @@
+<div>
+    @if (nzModalData.date) {
+        <h4>Rendez-vous le {{ nzModalData.date | date : 'dd/MM/yyyy à HH:mm' }}</h4>
+    }
+
+    @if (isAppointementCancelled) {
+        <nz-alert
+            nzType="warning"
+            nzShowIcon
+            nzMessage="Ce rendez-vous est annulé"
+            nzDescription="Il n’apparaît plus sur le planning public. Les participants ont été notifiés par email."
+            class="mb-3" />
+    }
+
+    <span>Merci de remplir les informations ci-dessous :</span>
+
+    <nz-divider></nz-divider>
+
+    <form
+        nz-form
+        [formGroup]="form"
+        nzLayout="vertical"
+        (ngSubmit)="submitAppointement($event)">
+        <nz-form-item class="mb-1">
+            <nz-form-label nzRequired>Date et heure de début</nz-form-label>
+            <nz-form-control>
+                <nz-date-picker
+                nzVariant="underlined"
+                [nzShowTime]="true"
+                [nzFormat]="'dd/MM/yyyy à HH:mm'"
+                formControlName="startDate" />
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item class="mb-1">
+            <nz-form-label nzRequired>Date et heure de fin</nz-form-label>
+            <nz-form-control>
+                <nz-date-picker
+                nzVariant="underlined"
+                [nzShowTime]="true"
+                [nzFormat]="'dd/MM/yyyy à HH:mm'"
+                formControlName="endDate" />
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item class="mb-1">
+            <nz-form-label nzRequired>Nombre de participants max</nz-form-label>
+            <nz-form-control>
+                <nz-input-number
+                    required
+                    nz-input
+                    formControlName="nbParticipants" />
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item class="mb-1">
+            <nz-form-label nzRequired>Type</nz-form-label>
+            <nz-form-control>
+                <nz-select
+                    required
+                    formControlName="type"
+                    nzPlaceHolder="Sélectionner un type">
+                    @for (type of appointementTypes; track getId(type)) {
+                        <nz-option
+                            [nzLabel]="type.name"
+                            [nzValue]="getId(type)">
+                        </nz-option>
+                    }
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item class="mb-1">
+            <nz-form-label nzRequired>Coach</nz-form-label>
+            <nz-form-control>
+                <nz-select
+                    required
+                    formControlName="coach"
+                    nzPlaceHolder="Sélectionner un coach">
+                    @for (coach of coaches; track getId(coach)) {
+                        <nz-option
+                            [nzLabel]="coach.firstName + ' ' + coach.lastName"
+                            [nzValue]="getId(coach)">
+                        </nz-option>
+                    }
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+
+        @if (appointementId && !isAppointementCancelled) {
+            <nz-divider></nz-divider>
+            <div class="cancel-rdv-section">
+                <button
+                    nz-button
+                    nzType="default"
+                    nzDanger
+                    type="button"
+                    [disabled]="cancelLoading"
+                    (click)="cancelAppointement()">
+                    @if (cancelLoading) {
+                        Annulation…
+                    } @else {
+                        Annuler ce rendez-vous (envoyer un mail à tous les participants)
+                    }
+                </button>
+            </div>
+        }
+
+        @if (appointementId && participants.length > 0) {
+            <nz-divider></nz-divider>
+            <div class="participants-section">
+                <strong>Participants ({{ participants.length }})</strong>
+                <ul class="participants-list">
+                    @for (p of participants; track getId(p)) {
+                        <li>
+                            @if (p.user && typeof p.user === 'object' && 'firstName' in p.user) {
+                                {{ p.user.firstName }} {{ p.user.lastName }}
+                                @if (p.user.email) {
+                                    <span class="text-muted"> – {{ p.user.email }}</span>
+                                }
+                            } @else {
+                                Participant
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
+            <nz-divider></nz-divider>
+        }
+
+        @if (!appointementId && form.get('startDate')?.value) {
+            <nz-form-item class="mb-1">
+                <nz-form-control>
+                    <label nz-checkbox formControlName="repeatEnabled">
+                        Répéter chaque {{ repeatWeekdayLabel }} jusqu'au
+                    </label>
+                </nz-form-control>
+            </nz-form-item>
+            @if (form.get('repeatEnabled')?.value) {
+                <nz-form-item class="mb-1">
+                    <nz-form-label>Jusqu'au</nz-form-label>
+                    <nz-form-control nzErrorTip="Choisissez une date">
+                        <nz-date-picker
+                            nzVariant="underlined"
+                            nzFormat="dd/MM/yyyy"
+                            formControlName="repeatUntil"
+                            [nzDisabledDate]="repeatUntilDisabledDate" />
+                    </nz-form-control>
+                </nz-form-item>
+            }
+        }
+
+        <div class="d-flex justify-content-end">
+            <div class="d-flex flex-column gap-2">
+                <small class="required-tip">* Informations obligatoires</small>
+
+                <button
+                    nz-button
+                    type="submit"
+                    nzType="primary">
+                    Enregistrer
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

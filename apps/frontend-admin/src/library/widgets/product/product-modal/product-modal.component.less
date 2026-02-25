@@ -1,0 +1,53 @@
+@import '../../../../style-variables.less';
+
+:host {
+    display: block;
+}
+
+.upload-container {
+    display: flex;
+    flex-direction: column;
+    gap: @spacing-md;
+}
+
+.preview-container {
+    position: relative;
+    display: inline-block;
+    max-width: 200px;
+    
+    .preview-image {
+        width: 100%;
+        height: auto;
+        border-radius: @border-radius-card;
+        border: 1px solid @border-color-light;
+        object-fit: cover;
+    }
+    
+    .remove-btn {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: @error;
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        
+        &:hover {
+            background: darken(@error, 10%);
+        }
+    }
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: @spacing-sm;
+    margin-top: @spacing-lg;
+}

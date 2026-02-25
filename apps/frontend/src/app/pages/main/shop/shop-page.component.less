@@ -1,0 +1,172 @@
+@import '../../../../style-variables.less';
+
+.services-container {
+    padding: 3rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: @bg-main;
+    min-height: calc(100vh - 80px);
+
+    .services-header {
+        margin-bottom: 3rem;
+
+        .services-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: @text-main;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .services-divider {
+            width: 100%;
+            height: 1px;
+            background: @border-light;
+            margin-bottom: 2rem;
+        }
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        justify-items: center;
+
+        @media (min-width: 1024px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .service-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: @bg-card;
+        border: 1px solid @border-light;
+        border-radius: @border-radius-card;
+        padding: 2rem;
+        max-width: 350px;
+        width: 100%;
+        transition: all 0.2s ease;
+        box-shadow: @box-shadow-base;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: @box-shadow-hover;
+            border-color: @primary;
+        }
+
+        .service-image-container {
+            margin-bottom: 1.5rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+
+            .service-image {
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, @bg-soft 0%, @border-light 100%);
+                background-size: cover;
+                background-position: center;
+                border: 2px solid @border-light;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                overflow: hidden;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+                }
+            }
+        }
+
+        .service-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: @text-main;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0 0 0.75rem 0;
+            text-align: center;
+        }
+
+        .service-price {
+            font-size: 1.25rem;
+            color: @primary;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .service-button {
+            background: @bg-card;
+            border: 1px solid @border-light;
+            color: @text-main;
+            padding: 0.75rem 2.5rem;
+            border-radius: @border-radius-button;
+            font-size: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 1rem;
+            width: 100%;
+            max-width: 200px;
+
+            &:hover {
+                background: @primary;
+                border-color: @primary;
+                color: #ffffff;
+            }
+
+            &:active {
+                background: @primary-active;
+                transform: scale(0.98);
+            }
+        }
+
+        .service-link {
+            color: @text-secondary;
+            text-decoration: underline;
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            transition: color 0.2s;
+
+            &:hover {
+                color: @primary;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .services-container {
+        padding: 2rem 1rem;
+
+        .services-header {
+            .services-title {
+                font-size: 2rem;
+            }
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            max-width: 100%;
+
+            .service-image-container .service-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    }
+}

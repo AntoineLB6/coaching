@@ -1,0 +1,575 @@
+@import '../../../../style-variables.less';
+
+.appointement-page {
+    min-height: 100vh;
+    background: @bg-main;
+    padding: 2rem 1.5rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.appointement-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.credits-badge-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: @bg-card;
+    border: 1px solid fade(@secondary, 40%);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: @text-main;
+    box-shadow: @box-shadow-base;
+
+    .anticon {
+        color: @secondary;
+        font-size: 1rem;
+    }
+}
+
+.credits-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: @secondary;
+}
+
+.credits-label {
+    font-size: 0.85rem;
+    color: @text-secondary;
+}
+
+.week-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.week-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: @bg-card;
+    border: 1px solid @border-light;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: @text-main;
+
+    .anticon {
+        font-size: 0.9rem;
+    }
+
+    &:hover {
+        background: @bg-soft;
+        border-color: @primary;
+        color: @primary;
+        transform: scale(1.05);
+    }
+}
+
+.week-label {
+    padding: 0.5rem 1.25rem;
+    background: @bg-card;
+    border: 1px solid @border-light;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: @text-main;
+    font-family: inherit;
+    box-shadow: @box-shadow-base;
+}
+
+.filters-section {
+    margin-bottom: 2rem;
+}
+
+.filters-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.search-filter {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: @text-muted;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.6rem 0.75rem 0.6rem 2.5rem;
+    border: 1px solid @border-light;
+    border-radius: 20px;
+    background: @bg-card;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: @text-main;
+    transition: all 0.2s ease;
+    box-shadow: @box-shadow-base;
+
+    &::placeholder {
+        color: @text-muted;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: @primary;
+        box-shadow: 0 0 0 3px fade(@primary, 15%), @box-shadow-card;
+        background: @bg-card;
+    }
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.filter-selects {
+    align-items: center;
+}
+
+.filter-select {
+    min-width: 160px;
+    
+    ::ng-deep {
+        .ant-select-selector {
+            border-radius: 20px !important;
+            background: @bg-card !important;
+            border: 1px solid @border-light !important;
+            box-shadow: @box-shadow-base;
+            padding: 0.2rem 0.75rem !important;
+            height: auto !important;
+            min-height: 38px;
+        }
+        
+        .ant-select-selection-placeholder,
+        .ant-select-selection-item {
+            font-size: 0.9rem;
+            color: @text-main;
+        }
+        
+        .ant-select-selection-placeholder {
+            color: @text-muted;
+        }
+        
+        &.ant-select-focused .ant-select-selector {
+            border-color: @primary !important;
+            box-shadow: 0 0 0 3px fade(@primary, 15%), @box-shadow-card !important;
+        }
+        
+        .ant-select-clear {
+            background: transparent;
+        }
+    }
+}
+
+.clear-filters-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid @border-light;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: @text-muted;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+
+    .anticon {
+        font-size: 0.75rem;
+    }
+
+    &:hover {
+        background: @bg-card;
+        border-color: @primary;
+        color: @primary;
+    }
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem;
+    background: @bg-card;
+    border: 1px solid @border-light;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: @text-main;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    box-shadow: @box-shadow-base;
+
+    .anticon {
+        font-size: 0.75rem;
+    }
+
+    &:hover {
+        background: @bg-soft;
+        border-color: @primary;
+        box-shadow: @box-shadow-card;
+        transform: translateY(-1px);
+    }
+}
+
+.week-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    padding: 0 0.5rem;
+}
+
+.day-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.5rem;
+    background: @bg-card;
+    border: 1px solid @border-light;
+    border-radius: @border-radius-card;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+
+    .day-name {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: @text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .day-number {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: @text-main;
+    }
+
+    .day-dots {
+        font-size: 0.6rem;
+        color: @text-muted;
+        line-height: 0.5;
+    }
+
+    &:hover {
+        background: @bg-soft;
+        border-color: @primary;
+        transform: translateY(-2px);
+    }
+
+    &.active {
+        background: @bg-card;
+        border: 2px solid @primary;
+        box-shadow: @box-shadow-card;
+
+        .day-number {
+            color: @primary;
+            font-weight: 700;
+        }
+
+        .day-name {
+            color: @primary;
+        }
+    }
+}
+
+.appointements-section {
+    margin-top: 2rem;
+}
+
+.day-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: @text-main;
+    margin: 0 0 1.5rem;
+    font-family: inherit;
+}
+
+.loading-state,
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: @text-muted;
+
+    .anticon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.4;
+    }
+}
+
+.auth-prompt,
+.subscription-prompt {
+    background: @bg-card;
+    border: 1px solid @border-light;
+    border-radius: @border-radius-card;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: @box-shadow-card;
+}
+
+.auth-prompt-content,
+.subscription-prompt-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.auth-icon,
+.subscription-icon {
+    font-size: 3rem;
+    color: @primary;
+    margin-bottom: 1rem;
+}
+
+.auth-prompt h3,
+.subscription-prompt h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: @text-main;
+    margin: 0 0 0.5rem;
+    font-family: inherit;
+}
+
+.auth-prompt p,
+.subscription-prompt p {
+    font-size: 0.95rem;
+    color: @text-secondary;
+    margin: 0 0 1.5rem;
+    line-height: 1.5;
+}
+
+.auth-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.auth-btn,
+.subscription-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: @border-radius-button;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    border: none;
+
+    &--primary {
+        background: @primary;
+        color: #ffffff;
+
+        &:hover {
+            background: @primary-hover;
+            box-shadow: @box-shadow-card;
+        }
+    }
+
+    &--secondary {
+        background: @bg-card;
+        color: @text-main;
+        border: 1px solid @border-light;
+
+        &:hover {
+            background: @bg-soft;
+            border-color: @primary;
+        }
+    }
+}
+
+.subscription-btn {
+    background: @secondary;
+    color: #ffffff;
+
+    &:hover {
+        background: @secondary-hover;
+        box-shadow: @box-shadow-card;
+    }
+}
+
+.appointements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.appointement-card {
+    background: @bg-card;
+    border: 1px solid @border-light;
+    border-radius: @border-radius-card;
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+    box-shadow: @box-shadow-base;
+
+    &:hover {
+        box-shadow: @box-shadow-hover;
+        border-color: @primary;
+        transform: translateY(-2px);
+    }
+}
+
+.appointement-header-card {
+    margin-bottom: 0.75rem;
+}
+
+.appointement-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: @text-main;
+    margin: 0;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.appointement-details {
+    margin-bottom: 1rem;
+}
+
+.appointement-time {
+    font-size: 0.9rem;
+    color: @text-secondary;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.appointement-meta {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: @primary;
+    font-weight: 500;
+
+    .anticon {
+        font-size: 0.9rem;
+    }
+}
+
+.appointement-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 0.75rem;
+    border-top: 1px solid fade(@border-light, 50%);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    font-family: inherit;
+
+    .anticon {
+        font-size: 0.85rem;
+    }
+
+    &--past {
+        background: fade(@text-muted, 10%);
+        color: @text-muted;
+    }
+
+    &--booked {
+        background: fade(@info, 15%);
+        color: @info;
+    }
+
+    &--full {
+        background: fade(@error, 15%);
+        color: @error;
+    }
+}
+
+.book-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.25rem;
+    background: @primary;
+    color: #ffffff;
+    border: none;
+    border-radius: @border-radius-button;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+
+    &:hover:not(:disabled) {
+        background: @primary-hover;
+        transform: translateY(-1px);
+        box-shadow: @box-shadow-card;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+@media (min-width: 768px) {
+    .appointement-page {
+        padding: 3rem 2rem 4rem;
+    }
+
+    .filters-row {
+        flex-wrap: nowrap;
+    }
+
+    .search-filter {
+        max-width: 300px;
+    }
+
+    .week-calendar {
+        gap: 0.75rem;
+        padding: 0 1rem;
+    }
+
+    .day-button {
+        padding: 1rem 0.75rem;
+    }
+}

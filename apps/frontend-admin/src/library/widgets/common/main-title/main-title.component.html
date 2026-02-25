@@ -1,0 +1,6 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{{ label }}</h2>
+    @if (showButton) {
+        <button nz-button nzType="primary" (click)="btnClick.emit()">{{ btnLabel }}</button>
+    }
+</div>

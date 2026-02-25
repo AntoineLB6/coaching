@@ -1,0 +1,172 @@
+/* Global styles - Frontend */
+@import '../../../node_modules/ng-zorro-antd/ng-zorro-antd.less';
+
+@import './style-variables.less';
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Inter', sans-serif;
+    background-color: @bg-main;
+    color: @text-main;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// Boutons
+.ant-btn {
+    border-radius: @border-radius-button;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    
+    &.ant-btn-primary {
+        background: @primary;
+        border-color: @primary;
+        color: #FFFFFF;
+        
+        &:hover:not(:disabled) {
+            background: @primary-hover;
+            border-color: @primary-hover;
+            transform: translateY(-1px);
+            box-shadow: @box-shadow-card;
+        }
+        
+        &:active:not(:disabled) {
+            background: @primary-active;
+            border-color: @primary-active;
+        }
+    }
+    
+    &.ant-btn-default {
+        background: @bg-card;
+        border-color: @border-light;
+        color: @text-main;
+        
+        &:hover:not(:disabled) {
+            background: @bg-soft;
+            border-color: @primary;
+            color: @primary;
+        }
+    }
+}
+
+// Menu
+.ant-menu-vertical {
+    border: none;
+    background: transparent;
+}
+
+.ant-menu-horizontal {
+    border-bottom: none;
+    background: transparent;
+}
+
+// Cards
+.ant-card {
+    background: @bg-card;
+    border: 1px solid @border-light;
+    border-radius: @border-radius-card;
+    box-shadow: @box-shadow-base;
+    
+    &:hover {
+        box-shadow: @box-shadow-card;
+    }
+}
+
+// Inputs
+.ant-input,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker {
+    border-radius: @border-radius-button;
+    border-color: @border-light;
+    background: @bg-card;
+    color: @text-main;
+    
+    &:hover {
+        border-color: @primary;
+    }
+    
+    &:focus,
+    &.ant-input-focused {
+        border-color: @primary;
+        box-shadow: 0 0 0 3px fade(@primary, 15%);
+    }
+}
+
+// Tables
+.ant-table {
+    background: @bg-card;
+    border-radius: @border-radius-card;
+    
+    .ant-table-thead > tr > th {
+        background: @bg-soft;
+        color: @text-main;
+        font-weight: 600;
+        border-bottom: 1px solid @border-light;
+    }
+    
+    .ant-table-tbody > tr {
+        &:hover > td {
+            background: @bg-soft;
+        }
+        
+        > td {
+            border-bottom: 1px solid fade(@border-light, 50%);
+            color: @text-main;
+        }
+    }
+}
+
+// Tags
+.ant-tag {
+    border-radius: @border-radius-base;
+    border: 1px solid @border-light;
+    background: @bg-soft;
+    color: @text-secondary;
+}
+
+// Utilitaires
+.clickable {
+    cursor: pointer;
+}
+
+.required-tip {
+    color: @error;
+}
+
+// Texte secondaire
+.text-muted {
+    color: @text-muted;
+}
+
+.text-secondary {
+    color: @text-secondary;
+}
+
+// Popup de confirmation de réservation (animation d’entrée)
+.confirm-book-modal-wrap .ant-modal-content {
+    animation: confirmBookModalEnter 0.3s ease-out;
+}
+.confirm-book-modal-wrap .ant-modal-header {
+    display: none;
+}
+.confirm-book-modal-wrap .ant-modal-body {
+    padding-top: 1.5rem;
+}
+
+@keyframes confirmBookModalEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

@@ -1,0 +1,128 @@
+---
+description: 
+alwaysApply: true
+---
+
+Les couleurs de l'applications sont les suivantes :
+
+🎨 Palette BEIGE PREMIUM (moderne, clean, SaaS-ready)
+🧱 Neutres principaux (fond & structure)
+
+Ces couleurs font 90 % de l’UI.
+
+Usage	Nom	Hex
+Background principal	Warm Sand	#F5F1EB
+Background secondaire	Soft Linen	#EEE7DE
+Surfaces (cards)	Porcelain	#FFFFFF
+Border léger	Almond	#DED5C8
+
+👉 Très important : le beige doit rester clair
+Sinon tu perds le contraste et la lisibilité.
+
+✏️ Texte (lisibilité avant tout)
+
+Jamais de texte beige sur beige.
+
+Usage	Hex
+Texte principal	#2E2A25
+Texte secondaire	#6F665B
+Texte muted	#9C9287
+
+✔️ Contraste WCAG OK
+✔️ Fatigue visuelle minimale
+
+🌿 Accent principal (le secret du bon beige)
+
+Le beige seul est fade → il lui faut un contrepoint.
+
+👉 Vert olive doux (très premium)
+
+Usage	Hex
+Primary / CTA	#7A8F6B
+Hover	#6B7E5F
+Active	#5D7052
+🌾 Accent secondaire (subtil)
+
+Pour badges, états, highlights.
+
+Usage	Hex
+Secondary	#C3A87B
+Hover	#B89A6B
+🚦 États (cohérents avec le thème)
+
+Toujours légèrement désaturés.
+
+État	Hex
+Success	#7F9C8D
+Warning	#D4B483
+Error	#C97A63
+Info	#8FA2A6
+🧠 Règles PRO pour que ça soit beau (très important)
+1️⃣ Jamais trop de beige foncé
+
+❌ #D2B48C partout → look années 2000
+✔️ Beige clair + accents colorés
+
+2️⃣ Le contraste fait le design
+
+Même palette moche + bon contraste = UI propre
+Même palette belle + mauvais contraste = UI ratée
+
+3️⃣ Le blanc est ton allié
+
+Même dans un thème beige :
+
+cards blanches
+
+modals blancs
+
+inputs blancs
+
+👉 Ça donne du rythme visuel
+
+4️⃣ Ombres très douces
+box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+
+
+Pas de noir dur. Jamais.
+
+🧩 Variables CSS (prêtes à l’emploi)
+:root {
+  --bg-main: #F5F1EB;
+  --bg-soft: #EEE7DE;
+  --bg-card: #FFFFFF;
+
+  --border-light: #DED5C8;
+
+  --text-main: #2E2A25;
+  --text-secondary: #6F665B;
+  --text-muted: #9C9287;
+
+  --primary: #7A8F6B;
+  --primary-hover: #6B7E5F;
+
+  --secondary: #C3A87B;
+
+  --success: #7F9C8D;
+  --warning: #D4B483;
+  --error: #C97A63;
+  --info: #8FA2A6;
+}
+
+🎯 À quoi cette palette est parfaite
+
+✔️ Back-office
+✔️ SaaS B2B
+✔️ Dashboard élégant
+✔️ App bien-être / finance / lifestyle
+✔️ Angular / Bootstrap / Tailwind
+
+❌ Ce que je déconseille avec le beige
+
+Polices trop fines
+
+Trop de gradients
+
+Saturation élevée
+
+Beiges jaunâtres

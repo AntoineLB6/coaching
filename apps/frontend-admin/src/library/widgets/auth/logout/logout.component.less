@@ -1,0 +1,26 @@
+@import '../../../../style-variables.less';
+
+:host {
+    display: inline-block;
+}
+
+button {
+    background: transparent;
+    border: none;
+    color: @text-dark;
+    cursor: pointer;
+    padding: @spacing-xs @spacing-sm;
+    border-radius: @border-radius-base;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    font-size: 14px;
+    
+    &:hover {
+        background: @menu-item-hover-bg;
+        color: @text-black;
+    }
+    
+    .label {
+        margin-left: @spacing-xs;
+    }
+}

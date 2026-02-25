@@ -1,0 +1,13 @@
+<button
+    nz-button
+    nzType="default"
+    [disabled]="disabled || loading"
+    nz-popconfirm
+    [nzPopconfirmTitle]="confirmTitle"
+    (nzOnConfirm)="executeLogout()"
+    nzPopconfirmPlacement="bottom"
+    [nzOkText]="'Déconnecter'"
+    [nzCancelText]="'Annuler'">
+    {{ label }}
+    <i nz-icon nzType="logout"></i>
+</button>

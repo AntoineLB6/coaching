@@ -1,0 +1,104 @@
+
+:host {
+    display: block;
+}
+
+.calendar-container {
+    max-width: 450px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+
+    .calendar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.6rem;
+        padding: 0 8px;
+
+        .nav-button {
+            width: 2.4rem;
+            height: 2.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5f6368;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: #f1f3f4;
+            }
+
+            &:active {
+                background-color: #e8eaed;
+            }
+        }
+
+        .month-year-label {
+            font-size: 18px;
+            font-weight: 400;
+            color: #202124;
+            margin: 0;
+        }
+    }
+
+    .calendar {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 auto;
+        max-width: 400px;
+
+        .week-day-header {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            color: #5f6368;
+            padding: 8px 0;
+            text-transform: uppercase;
+        }
+
+        .calendar-day {
+            position: relative;
+            width: 50%;
+            aspect-ratio: 1;
+            margin: 0 auto;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+            color: #202124;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &:hover {
+                background-color: #f1f3f4;
+            }
+
+            &.selected {
+                background-color: #b65213;
+                color: #ffffff;
+                font-weight: 500;
+
+                &:hover {
+                    background-color: #b65213;
+                }
+            }
+
+            &.today {
+                border: 1px solid #b65213;
+            }
+
+            &.not-current-month {
+                color: #9aa0a6;
+            }
+        }
+    }
+}
+
+

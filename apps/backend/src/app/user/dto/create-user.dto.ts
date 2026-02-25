@@ -1,0 +1,14 @@
+import { z } from 'zod';
+
+export const CreateUserSchemaZod = z.object({
+    firstName: z.string().min(1, 'Le prénom est requis'),
+    lastName: z.string().min(1, 'Le nom est requis'),
+    email: z.string().email('Email invalide'),
+    password: z
+        .string()
+        .min(8, 'Le mot de passe doit contenir au moins 8 caractères')
+        .regex(/[A-Z]/, 'Le mot de passe doit contenir au moins une majuscule')
+        .regex(/[^a-zA-Z0-9]/, 'Le mot de passe doit contenir au moins un caractère spécial'),
+});
+
+export type CreateUserDto = z.infer<typeof CreateUserSchemaZod>;

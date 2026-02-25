@@ -1,0 +1,157 @@
+@import '../../../../style-variables.less';
+
+:host {
+    display: block;
+    margin-bottom: @spacing-lg;
+    background: @card-bg;
+    border-radius: @border-radius-card;
+    padding: @spacing-md @spacing-lg;
+    box-shadow: @box-shadow-base;
+    border: 1px solid @border-color;
+    overflow: hidden;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: @spacing-md;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.col-md-4 {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+
+    &:first-child {
+        justify-content: flex-start;
+    }
+
+    &:last-child {
+        justify-content: flex-end;
+    }
+}
+
+.btn-group {
+    display: flex;
+    gap: @spacing-xs;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+// Vert de l'app pour les boutons du header calendrier
+@calendar-btn-green: #7A8F6B;
+@calendar-btn-green-hover: #6B7E5F;
+
+:host .calendar-header .btn {
+    padding: @spacing-xs @spacing-md;
+    border-radius: @border-radius-button;
+    border: 1px solid @border-color;
+    background: @btn-secondary-bg;
+    color: @btn-secondary-color;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+        background: @menu-item-hover-bg;
+        border-color: @text-black;
+        box-shadow: @box-shadow-base;
+    }
+
+    &.btn-primary {
+        background: @calendar-btn-green;
+        color: #ffffff;
+        border-color: @calendar-btn-green;
+
+        &:hover:not(:disabled) {
+            background: @calendar-btn-green-hover;
+            border-color: @calendar-btn-green-hover;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: @box-shadow-card;
+        }
+
+        &.active {
+            background: @calendar-btn-green;
+            border-color: @calendar-btn-green;
+            color: #ffffff;
+        }
+    }
+
+    &.btn-outline-secondary {
+        background: @btn-secondary-bg;
+        border-color: @border-color;
+
+        &:hover:not(:disabled) {
+            background: @menu-item-hover-bg;
+            border-color: @text-black;
+        }
+    }
+
+    &.btn-outline-primary {
+        background: transparent;
+        border-color: @calendar-btn-green;
+        color: @calendar-btn-green;
+
+        &:hover:not(:disabled) {
+            background: fade(@calendar-btn-green, 12%);
+            border-color: @calendar-btn-green-hover;
+            color: @calendar-btn-green-hover;
+            box-shadow: @box-shadow-base;
+        }
+    }
+}
+
+:host .calendar-header .btn.btn-primary {
+    background-color: @calendar-btn-green !important;
+    border-color: @calendar-btn-green !important;
+    color: #ffffff !important;
+}
+:host .calendar-header .btn.btn-primary:hover:not(:disabled),
+:host .calendar-header .btn.btn-primary.active {
+    background-color: @calendar-btn-green-hover !important;
+    border-color: @calendar-btn-green-hover !important;
+    color: #ffffff !important;
+}
+:host .calendar-header .btn.btn-outline-primary {
+    background-color: transparent !important;
+    border-color: @calendar-btn-green !important;
+    color: @calendar-btn-green !important;
+}
+:host .calendar-header .btn.btn-outline-primary:hover:not(:disabled) {
+    background-color: fade(@calendar-btn-green, 12%) !important;
+    border-color: @calendar-btn-green-hover !important;
+    color: @calendar-btn-green-hover !important;
+}
+
+.calendar-view-title-card {
+    background: @bg-card;
+    border-radius: @border-radius-card;
+    padding: @spacing-sm @spacing-lg;
+    box-shadow: @box-shadow-base;
+    border: 1px solid @border-color-light;
+}
+
+h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: @text-dark;
+    font-family: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

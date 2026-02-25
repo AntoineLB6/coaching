@@ -1,0 +1,43 @@
+<form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
+    <nz-form-item>
+        <nz-form-label nzRequired>Nom du produit</nz-form-label>
+        <nz-form-control nzErrorTip="Le nom du produit est requis">
+            <input nz-input formControlName="productName" placeholder="Nom du produit" />
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label>Image du produit</nz-form-label>
+        <nz-form-control>
+            <div class="upload-container">
+                @if (previewImage) {
+                <div class="preview-container">
+                    <img [src]="previewImage" alt="Preview" class="preview-image" />
+                    @if (fileList.length > 0) {
+                    <button type="button" class="remove-btn" (click)="removeFile()">
+                        <span nz-icon nzType="close" nzTheme="outline"></span>
+                    </button>
+                    }
+                </div>
+                }
+                <nz-upload
+                    [nzBeforeUpload]="beforeUpload"
+                    [nzFileList]="fileList"
+                    [nzShowUploadList]="false"
+                    nzAccept="image/jpeg,image/png,image/gif">
+                    <button nz-button type="button">
+                        <span nz-icon nzType="upload"></span>
+                        {{ previewImage ? 'Changer l\'image' : 'Ajouter une image' }}
+                    </button>
+                </nz-upload>
+            </div>
+        </nz-form-control>
+    </nz-form-item>
+
+    <div class="modal-actions">
+        <button nz-button type="button" (click)="cancel()">Annuler</button>
+        <button nz-button nzType="primary" type="submit" [disabled]="!form.valid">
+            Enregistrer
+        </button>
+    </div>
+</form>

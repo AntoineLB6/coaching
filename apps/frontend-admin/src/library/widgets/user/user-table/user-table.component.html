@@ -1,0 +1,38 @@
+<nz-table #userTable [nzData]="users" [nzShowPagination]="users.length > 10">
+    <thead>
+        <tr>
+            <th scope="col" nzWidth="56px"></th>
+            <th scope="col">Prénom</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Email</th>
+            <th scope="col" nzWidth="100px">Rôle</th>
+            <th scope="col" nzWidth="120px">Abonnement</th>
+            <th scope="col" nzWidth="100px">Crédits</th>
+            <th scope="col" nzWidth="120px">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (row of userTable.data; track row.email) {
+            <tr>
+                <td>
+                    <div class="user-table-avatar" [class.user-table-avatar--img]="getPictureUrl(row)">
+                        @if (getPictureUrl(row)) {
+                            <img [src]="getPictureUrl(row)" alt="" />
+                        } @else {
+                            {{ getInitials(row) }}
+                        }
+                    </div>
+                </td>
+                <td>{{ row.firstName }}</td>
+                <td>{{ row.lastName }}</td>
+                <td>{{ row.email }}</td>
+                <td>{{ getRoleLabel(row.role) }}</td>
+                <td>{{ getSubscriptionLabel(row.stripeUser?.type) }}</td>
+                <td>{{ row.stripeUser?.remainingCredits ?? '—' }}</td>
+                <td>
+                    <button nz-button nzType="link" (click)="onEdit(row)">Modifier</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</nz-table>

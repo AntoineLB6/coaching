@@ -1,0 +1,6 @@
+<spr-main-title
+    [label]="'Mes coaches'"
+    [btnLabel]="'Ajouter un coach'"
+    [showButton]="true"
+    (btnClick)="openModal()" />
+<spr-coach-table (editCoach)="openModal($event)" />

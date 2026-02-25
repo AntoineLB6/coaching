@@ -1,0 +1,140 @@
+@import '../../../../style-variables.less';
+
+// Même principe que la page tarifs : cards, bordures douces, pas de noir
+@input-height: 48px;
+@input-padding: 12px 18px;
+
+.profile-form-title {
+    margin: 0 0 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: @text-main;
+}
+
+:host {
+    display: block;
+}
+
+form.user-profile-form-fields {
+    .label,
+    ::ng-deep .ant-form-vertical .ant-form-item-label > label {
+        color: @text-main !important;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    ::ng-deep .ant-form-item {
+        margin-bottom: 1.35rem;
+    }
+
+    ::ng-deep .ant-form-item-explain-error {
+        margin-top: 0.4rem;
+        font-size: 0.875rem;
+        color: @error;
+    }
+
+    // Wrapper ng-zorro : border-radius pour que le contour suive l’input
+    ::ng-deep .ant-form-item-control-input-content .ant-input-affix-wrapper,
+    ::ng-deep .ant-form-item-control-input-content > .ant-input {
+        border-radius: @border-radius-card !important;
+    }
+
+    // Inputs = même principe que page tarifs : 1px border-light, radius card, ombre douce, aucun noir
+    ::ng-deep .ant-input-affix-wrapper,
+    ::ng-deep .ant-input,
+    input[nz-input] {
+        width: 100% !important;
+        min-height: @input-height !important;
+        height: @input-height !important;
+        padding: @input-padding !important;
+        border-radius: @border-radius-card !important;
+        background: @bg-card !important;
+        border: 1px solid @border-light !important;
+        color: @text-main !important;
+        font-size: 1rem !important;
+        font-weight: 500;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        box-sizing: border-box !important;
+        box-shadow: @box-shadow-base !important;
+        outline: none !important;
+
+        &::placeholder {
+            color: @text-muted;
+        }
+
+        &:hover:not(:disabled):not(.ant-input-disabled) {
+            border-color: darken(@border-light, 8%) !important;
+            background: @bg-card !important;
+        }
+
+        &:focus,
+        &.ant-input-focused,
+        &:focus-visible {
+            border-color: @primary !important;
+            box-shadow: @box-shadow-base, 0 0 0 2px fade(@primary, 18%) !important;
+            outline: none !important;
+            background: @bg-card !important;
+        }
+    }
+
+    // Désactiver tout contour noir/bleu par défaut (browser + ant)
+    ::ng-deep .ant-input:focus,
+    ::ng-deep .ant-input-affix-wrapper-focused {
+        border-color: @primary !important;
+        box-shadow: @box-shadow-base, 0 0 0 2px fade(@primary, 18%) !important;
+        outline: none !important;
+    }
+
+    .error-tip {
+        color: @error;
+        font-size: 0.875rem;
+        margin-top: 0.4rem;
+    }
+
+    .error {
+        color: @error;
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+        padding: 0.75rem 1rem;
+        background: fade(@error, 8%);
+        border-radius: @border-radius-card;
+        border: 1px solid fade(@error, 25%);
+    }
+
+    // Bouton = même style que page tarifs (subscription-button / pack-button)
+    .register-button,
+    .profile-submit-btn {
+        width: 100%;
+        height: @input-height;
+        padding: @input-padding;
+        border-radius: @border-radius-button !important;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none !important;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: @box-shadow-base !important;
+        outline: none !important;
+
+        .anticon {
+            margin-right: 0.5rem;
+        }
+
+        &:not(:disabled):hover {
+            background: @primary-hover !important;
+            transform: translateY(-1px);
+            box-shadow: @box-shadow-card !important;
+        }
+
+        &:not(:disabled):active {
+            transform: translateY(0);
+        }
+
+        &:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    }
+}

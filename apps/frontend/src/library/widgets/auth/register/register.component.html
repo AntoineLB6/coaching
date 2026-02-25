@@ -1,0 +1,104 @@
+<form
+    nz-form
+    nzLayout="vertical"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()">
+    <h2>Inscription</h2>
+
+    <div class="row">
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="register-label">Prénom</nz-form-label>
+                <nz-form-control>
+                    <input
+                        required
+                        nz-input
+                        id="firstName"
+                        formControlName="firstName" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="register-label">Nom</nz-form-label>
+                <nz-form-control>
+                    <input
+                        required
+                        nz-input
+                        id="lastName"
+                        formControlName="lastName" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="register-label">Email</nz-form-label>
+                <nz-form-control [nzErrorTip]="emailError">
+                    <input
+                        required
+                        nz-input
+                        id="email"
+                        type="email"
+                        formControlName="email" />
+                    <ng-template
+                        #emailError
+                        let-control>
+                        <div class="error-tip">@if (control.errors?.['email']) { E-mail invalide ! } @if (control.errors?.['required']) { Veuillez saisir votre E-mail! }</div>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="register-label">Mot de passe</nz-form-label>
+                <nz-form-control>
+                    <input
+                        required
+                        nz-input
+                        id="password"
+                        type="password"
+                        formControlName="password" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="register-label">Confirmer le mot de passe</nz-form-label>
+                <nz-form-control [nzErrorTip]="confirmPasswordError">
+                    <input
+                        required
+                        nz-input
+                        id="confirm-password"
+                        type="password"
+                        formControlName="confirmPassword" />
+                    <ng-template
+                        #confirmPasswordError
+                        let-control>
+                        <div class="error-tip">@if (control.hasError('passwordsMismatch') && control.touched) { Les mots de passe ne correspondent pas ! }</div>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        @if (errorMessage) {
+            <div class="error">
+                {{ errorMessage }}
+            </div>
+        }
+        <div class="col-12">
+            <button
+                class="register-button"
+                nz-button
+                nzType="primary"
+                type="submit"
+                [disabled]="loading">
+                Inscription
+            </button>
+        </div>
+        <div class="col-12 d-flex flex-column align-items-end gap-2 mt-3">
+            <a 
+                [routerLink]="['/auth', 'login']"
+                [queryParams]="getQueryParams()">Retour à la connexion</a>
+            <a [routerLink]="['/auth', 'forgot-password']">Mot de passe oublié</a>
+        </div>
+    </div>
+</form>

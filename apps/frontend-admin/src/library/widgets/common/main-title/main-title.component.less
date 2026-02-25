@@ -1,0 +1,28 @@
+@import '../../../../style-variables.less';
+
+:host {
+    display: block;
+    margin-bottom: @spacing-xl;
+    
+    .d-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: @spacing-md;
+        flex-wrap: wrap;
+    }
+    
+    h2 {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: @text-main;
+        font-family: inherit;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    button {
+        white-space: nowrap;
+    }
+}

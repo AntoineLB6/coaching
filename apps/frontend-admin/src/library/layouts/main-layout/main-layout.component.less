@@ -1,0 +1,33 @@
+@import '../../../style-variables.less';
+
+.spr-main-layout {
+    height: 100dvh;
+    background: @bg-main;
+    color: @text-main;
+    display: flex;
+    flex-direction: column;
+
+	.spr-header {
+		padding: 0;
+		margin: 0;
+		background: @bg-card;
+		border-bottom: 1px solid @border-light;
+		box-shadow: @box-shadow-base;
+	}
+
+    .spr-sidebar {
+		margin: @spacing-lg 0;
+        padding: @spacing-lg @sidebar-padding-x;
+		border-radius: @border-radius-card;
+		background: @bg-card;
+		box-shadow: @box-shadow-base;
+		border: 1px solid @border-color-light;
+    }
+
+    .spr-content {
+        padding: @spacing-xl;
+        overflow-y: auto;
+		background: @bg-main;
+		flex: 1;
+    }
+}

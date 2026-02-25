@@ -1,0 +1,55 @@
+<div class="header-container">
+    <div class="logo">
+        <div class="logo-line-1">Le Temple studio reformer</div>
+        <div class="logo-line-2">pilates</div>
+    </div>
+    
+    <div class="header-right">
+        <a routerLink="/home" class="discover-link">Découvrir</a>
+        <button class="menu-toggle" (click)="toggleMenu()">
+            Menu {{ menuOpen ? '[-]' : '[+]' }}
+        </button>
+    </div>
+</div>
+
+@if (menuOpen) {
+    <div class="sidebar-overlay" tabindex="0" (click)="closeMenu()"></div>
+}
+
+<div class="sidebar-menu" [class.open]="menuOpen">
+    <div class="sidebar-header">
+        <button class="close-menu" (click)="closeMenu()">Close [-]</button>
+    </div>
+    <div class="sidebar-body">
+        <ul class="menu-list">
+            <li><a routerLink="/home" (click)="closeMenu()">Accueil</a></li>
+            <li><a routerLink="/appointement" (click)="closeMenu()">Planning</a></li>
+            <li><a routerLink="/my-courses" (click)="closeMenu()">Mes cours</a></li>
+            <li><a routerLink="/about" (click)="closeMenu()">Le Temple</a></li>
+            <!-- <li><a routerLink="/studio" (click)="closeMenu()">Les studios</a></li> -->
+            <li><a routerLink="/prices" (click)="closeMenu()">Tarifs</a></li>
+            <!-- <li><a routerLink="/shop" (click)="closeMenu()">Boutique</a></li> -->
+            <li><a routerLink="/social-media" (click)="closeMenu()">Nous contacter</a></li>
+        </ul>
+    </div>
+    <div class="sidebar-fo\oter">
+        @if (auth.isAuthenticated() && auth.user) {
+            <a routerLink="/user/profile" (click)="closeMenu()" class="sidebar-account">
+                <span class="sidebar-account-avatar">{{ getInitials() }}</span>
+                <div class="sidebar-account-info">
+                    <span class="sidebar-account-name">{{ auth.user.firstName }} {{ auth.user.lastName }}</span>
+                    <span class="sidebar-account-action">
+                        <span nz-icon nzType="user" nzTheme="outline"></span>
+                        Mon compte
+                    </span>
+                </div>
+                <span nz-icon nzType="right" nzTheme="outline" class="sidebar-account-chevron"></span>
+            </a>
+        } @else {
+            <a routerLink="/auth/login" (click)="closeMenu()" class="sidebar-login">
+                <span nz-icon nzType="login" nzTheme="outline"></span>
+                Connexion
+            </a>
+        }
+    </div>
+</div>

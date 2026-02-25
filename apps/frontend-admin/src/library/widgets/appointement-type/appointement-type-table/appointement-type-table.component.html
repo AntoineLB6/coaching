@@ -1,0 +1,27 @@
+<nz-table #basicTable [nzData]="appointementTypes">
+    <thead>
+        <tr>
+            <th scope="col">Nom</th>
+            <th scope="col" nzWidth="150px">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (type of basicTable.data; track $index) {
+        <tr>
+            <td>{{ type.name }}</td>
+            <td>
+                <button nz-button nzType="link" (click)="onEdit(type)">Modifier</button>
+                <button
+                    nz-button
+                    nzType="link"
+                    nzDanger
+                    nz-popconfirm
+                    nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer ce type de cours ?"
+                    (nzOnConfirm)="onDelete(type)">
+                    Supprimer
+                </button>
+            </td>
+        </tr>
+        }
+    </tbody>
+</nz-table>

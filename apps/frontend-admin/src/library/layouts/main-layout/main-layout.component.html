@@ -1,0 +1,17 @@
+<nz-layout class="spr-main-layout">
+    <nz-header class="spr-header">
+        <spr-header-layout />
+    </nz-header>
+
+    <nz-layout>
+        <nz-sider
+            class="spr-sidebar"
+            [nzWidth]="220">
+            <spr-sidebar-layout></spr-sidebar-layout>
+        </nz-sider>
+
+        <nz-content class="spr-content">
+            <ng-content></ng-content>
+        </nz-content>
+    </nz-layout>
+</nz-layout>

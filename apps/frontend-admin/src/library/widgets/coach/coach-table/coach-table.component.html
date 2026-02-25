@@ -1,0 +1,29 @@
+<nz-table #basicTable [nzData]="coaches">
+    <thead>
+        <tr>
+            <th scope="col">Prénom</th>
+            <th scope="col">Nom</th>
+            <th scope="col" nzWidth="150px">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (coach of basicTable.data; track $index) {
+        <tr>
+            <td>{{ coach.firstName }}</td>
+            <td>{{ coach.lastName }}</td>
+            <td>
+                <button nz-button nzType="link" (click)="onEdit(coach)">Modifier</button>
+                <button
+                    nz-button
+                    nzType="link"
+                    nzDanger
+                    nz-popconfirm
+                    nzPopconfirmTitle="Êtes-vous sûr de vouloir supprimer ce coach ?"
+                    (nzOnConfirm)="onDelete(coach)">
+                    Supprimer
+                </button>
+            </td>
+        </tr>
+        }
+    </tbody>
+</nz-table>

@@ -1,0 +1,83 @@
+@import '../../../../style-variables.less';
+
+:host {
+    display: block;
+    
+    .product-image {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: @border-radius-card;
+        border: 1px solid @border-color-light;
+    }
+    
+    .no-image {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: @bg-soft;
+        border-radius: @border-radius-card;
+        border: 1px solid @border-color-light;
+        color: @text-muted;
+        font-size: 20px;
+    }
+    
+    ::ng-deep nz-table {
+        background: @card-bg;
+        border-radius: @border-radius-card;
+        overflow: hidden;
+        box-shadow: @box-shadow-base;
+        border: 1px solid @border-color-light;
+        
+        .ant-table {
+            background: transparent;
+            
+            thead {
+                tr {
+                    th {
+                        background: lighten(@card-bg, 2%);
+                        color: @text-dark;
+                        font-weight: 600;
+                        border-bottom: 1px solid @border-color-light;
+                        padding: @spacing-md @spacing-lg;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        font-size: 12px;
+                    }
+                }
+            }
+            
+            tbody {
+                tr {
+                    transition: all 0.2s ease;
+                    background: @card-bg;
+                    
+                    td {
+                        padding: @spacing-md @spacing-lg;
+                        color: @text-dark;
+                        border-bottom: 1px solid @border-color-light;
+                        font-size: 14px;
+                        vertical-align: middle;
+                    }
+                    
+                    &:hover {
+                        background: lighten(@card-bg, 3%);
+                        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+                        
+                        td {
+                            color: @text-dark;
+                        }
+                    }
+                    
+                    &:last-child {
+                        td {
+                            border-bottom: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

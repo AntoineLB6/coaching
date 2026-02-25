@@ -1,0 +1,89 @@
+@import '../../../../style-variables.less';
+
+.confirm-book-modal {
+    padding: 0.5rem 0;
+    text-align: center;
+
+    &--enter {
+        animation: confirmBookEnter 0.35s ease-out;
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: fade(@primary, 12%);
+        color: @primary;
+        margin-bottom: 1rem;
+
+        .anticon {
+            font-size: 28px;
+        }
+    }
+
+    &__title {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: @text-main;
+    }
+
+    &__intro {
+        margin: 0 0 1.25rem;
+        font-size: 0.9rem;
+        color: @text-secondary;
+        line-height: 1.4;
+    }
+
+    &__summary {
+        text-align: left;
+        background: @bg-soft;
+        border-radius: @border-radius-base;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid @border-light;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.95rem;
+    color: @text-main;
+
+    &:not(:last-child) {
+        border-bottom: 1px solid @border-light;
+    }
+
+    .anticon {
+        color: @primary;
+        font-size: 1rem;
+    }
+
+    strong {
+        font-weight: 600;
+    }
+}
+
+@keyframes confirmBookEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}

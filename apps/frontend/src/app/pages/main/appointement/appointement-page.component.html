@@ -1,0 +1,173 @@
+<div class="appointement-page">
+    <!-- Header avec crédits -->
+    <div class="appointement-header">
+        <div class="credits-display">
+                @if (authService.isAuthenticated() && user) {
+                    <div class="credits-badge-header">
+                        <span nz-icon nzType="star" nzTheme="fill"></span>
+                        <span class="credits-value">{{ user.stripeUser?.remainingCredits ?? 0 }}</span>
+                        <span class="credits-label">crédit{{ user.stripeUser?.remainingCredits ?? 0 > 1 ? 's' : '' }}</span>
+                    </div>
+                }
+        </div>
+    </div>
+
+    <!-- Navigation de semaine -->
+    <div class="week-navigation">
+        <button type="button" class="week-nav-btn" (click)="previousWeek()">
+            <span nz-icon nzType="left" nzTheme="outline"></span>
+        </button>
+        <div class="week-label">
+            {{ getWeekLabel() }}
+        </div>
+        <button type="button" class="week-nav-btn" (click)="nextWeek()">
+            <span nz-icon nzType="right" nzTheme="outline"></span>
+        </button>
+    </div>
+
+    <!-- Filtres -->
+    <div class="filters-section">
+        <div class="filters-row">
+            <div class="search-filter">
+                <span nz-icon nzType="search" nzTheme="outline" class="search-icon"></span>
+                <input
+                    type="text"
+                    class="search-input"
+                    placeholder="Rechercher..."
+                    [(ngModel)]="searchQuery"
+                    (input)="applyFilters()" />
+            </div>
+        </div>
+        <div class="filters-row filter-selects">
+            <nz-select
+                class="filter-select"
+                [(ngModel)]="selectedActivityTypeId"
+                (ngModelChange)="applyFilters()"
+                nzPlaceHolder="Activité"
+                nzAllowClear>
+                @for (type of appointementTypes; track getId(type)) {
+                    <nz-option [nzLabel]="type.name" [nzValue]="getId(type)"></nz-option>
+                }
+            </nz-select>
+            <nz-select
+                class="filter-select"
+                [(ngModel)]="selectedCoachId"
+                (ngModelChange)="applyFilters()"
+                nzPlaceHolder="Professeur"
+                nzAllowClear>
+                @for (coach of coaches; track getId(coach)) {
+                    <nz-option [nzLabel]="coach.firstName + ' ' + coach.lastName" [nzValue]="getId(coach)"></nz-option>
+                }
+            </nz-select>
+            @if (hasActiveFilters()) {
+                <button type="button" class="clear-filters-btn" (click)="clearFilters()">
+                    <span nz-icon nzType="close" nzTheme="outline"></span>
+                    Effacer
+                </button>
+            }
+        </div>
+    </div>
+
+    <!-- Calendrier hebdomadaire -->
+    <div class="week-calendar">
+        @for (day of weekDays; track day.date) {
+            <button
+                type="button"
+                class="day-button"
+                [class.active]="isSelectedDay(day.date)"
+                (click)="selectDay(day.date)">
+                <div class="day-name">{{ day.name }}</div>
+                <div class="day-number">{{ day.number }}</div>
+            </button>
+        }
+    </div>
+
+    <!-- Liste des rendez-vous -->
+    <div class="appointements-section">
+        <h2 class="day-title">{{ getSelectedDayLabel() }}</h2>
+        
+        @if (!authService.isAuthenticated()) {
+            <div class="auth-prompt">
+                <div class="auth-prompt-content">
+                    <span nz-icon nzType="user-add" nzTheme="outline" class="auth-icon"></span>
+                    <h3>Créez votre compte pour réserver</h3>
+                    <p>Connectez-vous ou créez un compte pour réserver vos cours de pilates.</p>
+                    <div class="auth-actions">
+                        <a routerLink="/auth/register" class="auth-btn auth-btn--primary">Créer un compte</a>
+                        <a routerLink="/auth/login" class="auth-btn auth-btn--secondary">Se connecter</a>
+                    </div>
+                </div>
+            </div>
+        } @else if (user && (user.stripeUser?.remainingCredits ?? 0) === 0) {
+            <div class="subscription-prompt">
+                <div class="subscription-prompt-content">
+                    <span nz-icon nzType="gift" nzTheme="outline" class="subscription-icon"></span>
+                    <h3>Abonnez-vous pour réserver</h3>
+                    <p>Vous n'avez plus de crédits. Abonnez-vous pour continuer à réserver vos cours.</p>
+                    <a routerLink="/subscription" class="subscription-btn">Voir les formules</a>
+                </div>
+            </div>
+        }
+
+        @if (loading) {
+            <div class="loading-state">
+                <span>Chargement des rendez-vous...</span>
+            </div>
+        } @else if (filteredAppointements.length === 0) {
+            <div class="empty-state">
+                <span nz-icon nzType="calendar" nzTheme="outline"></span>
+                <p>Aucun rendez-vous disponible pour cette journée</p>
+            </div>
+        } @else {
+            <div class="appointements-list">
+                @for (appointement of filteredAppointements; track getId(appointement)) {
+                    <div class="appointement-card">
+                        <div class="appointement-header-card">
+                            <h3 class="appointement-title">{{ getTypeName(appointement.type) }}</h3>
+                        </div>
+                        <div class="appointement-details">
+                            <div class="appointement-time">
+                                {{ formatTime(appointement.startDate) }} - {{ formatTime(appointement.endDate) }}
+                            </div>
+                            <div class="appointement-meta">
+                                <span class="meta-item">
+                                    <span nz-icon nzType="team" nzTheme="outline"></span>
+                                    {{ getParticipantCount(getId(appointement)) }}/{{ appointement.nbParticipants }}
+                                </span>
+                                <span class="meta-item">
+                                    <span nz-icon nzType="user" nzTheme="outline"></span>
+                                    {{ getCoachName(appointement.coach) }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="appointement-footer">
+                            @if (isPast(appointement.startDate)) {
+                                <span class="status-badge status-badge--past">
+                                    <span nz-icon nzType="clock-circle" nzTheme="outline"></span>
+                                    Passée
+                                </span>
+                            } @else if (authService.isAuthenticated() && user && user.stripeUser?.remainingCredits !== undefined && (user.stripeUser?.remainingCredits ?? 0) > 0) {
+                                @if (isUserParticipating(getId(appointement))) {
+                                    <span class="status-badge status-badge--booked">
+                                        <span nz-icon nzType="check-circle" nzTheme="outline"></span>
+                                        Réservé
+                                    </span>
+                                } @else if (isFull(getId(appointement))) {
+                                    <span class="status-badge status-badge--full">Complet</span>
+                                } @else {
+                                    <button
+                                        type="button"
+                                        class="book-btn"
+                                        (click)="openConfirmBookModal(appointement)"
+                                        [disabled]="bookingLoading === getId(appointement)">
+                                        Réserver
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

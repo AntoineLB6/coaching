@@ -1,0 +1,73 @@
+<div>
+    <h4>Rendez-vous le {{ this.form.value.date | date : 'dd/MM/yyyy à HH:mm' }}</h4>
+
+    <span>Merci de remplir les informations ci-dessous :</span>
+
+    <nz-divider></nz-divider>
+
+    <form
+        nz-form
+        [formGroup]="form"
+        nzLayout="vertical"
+        (ngSubmit)="submitAppointement($event)">
+        <nz-form-item class="mb-1">
+            <nz-form-label nzRequired>Nom complet</nz-form-label>
+            <nz-form-control>
+                <input
+                    required
+                    nz-input
+                    formControlName="clientName" />
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item
+            class="mb-1"
+            nzLayout="vertical">
+            <nz-form-label nzRequired>Numéro de téléphone</nz-form-label>
+            <nz-form-control [nzErrorTip]="phoneError">
+                <input
+                    required
+                    nz-input
+                    type="tel"
+                    formControlName="clientPhoneNumber" />
+
+                <ng-template
+                    #phoneError
+                    let-control>
+                    @if (control.errors?.['required']) { Veuillez saisir votre numéro de téléphone ! } @if
+                    (control.errors?.['pattern']) { Numéro de téléphone invalide ! }
+                </ng-template>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item class="mb-1">
+            <nz-form-label nzRequired>Adresse E-mail</nz-form-label>
+            <nz-form-control [nzErrorTip]="emailError">
+                <input
+                    required
+                    nz-input
+                    type="email"
+                    formControlName="clientEmail" />
+                <ng-template
+                    #emailError
+                    let-control>
+                    @if (control.errors?.['email']) { E-mail invalide ! } @if (control.errors?.['required']) { Veuillez
+                    saisir votre E-mail! }
+                </ng-template>
+            </nz-form-control>
+        </nz-form-item>
+
+        <div class="d-flex justify-content-end">
+            <div class="d-flex flex-column gap-2">
+                <small class="required-tip">* Informations obligatoires</small>
+
+                <button
+                    nz-button
+                    type="submit"
+                    nzType="primary">
+                    Prendre RDV
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

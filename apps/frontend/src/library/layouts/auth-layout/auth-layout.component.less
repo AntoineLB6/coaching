@@ -1,0 +1,39 @@
+@import '../../../style-variables.less';
+
+.auth-layout {
+    display: flex;
+
+    width: 100vw;
+    height: 100vh;
+    background-image: url('/public/auth-bg.png');
+    background-repeat: no-repeat;
+    background-position: 25% center;
+    background-size: cover;
+
+    .auth-area {
+        width: 100%;
+        padding: 1rem;
+        margin-right: auto; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-inline: 1px solid rgba(255, 255, 255, 0.15);
+        
+        background-color: rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+}
+
+
+
+@media screen and (min-width: 1200px) {
+    .auth-layout {
+        background-position: center center;
+        .auth-area {
+            width: 40%;
+            margin-left: 50%;
+            padding: 5rem;
+        }
+    }
+}

@@ -1,0 +1,63 @@
+<form
+    nz-form
+    nzLayout="vertical"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()">
+    <h2>Connexion</h2>
+
+    <div class="row">
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="login-label">Email</nz-form-label>
+                <nz-form-control [nzErrorTip]="emailError">
+                    <input
+                        required
+                        nz-input
+                        id="email"
+                        type="email"
+                        formControlName="email" />
+                    <ng-template
+                        #emailError
+                        let-control>
+                        <div class="error-tip">@if (control.errors?.['email']) { E-mail invalide ! } @if (control.errors?.['required']) { Veuillez saisir votre E-mail! }</div>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        <div class="col-12">
+            <nz-form-item>
+                <nz-form-label class="login-label">Mot de passe</nz-form-label>
+                <nz-form-control>
+                    <input
+                        required
+                        nz-input
+                        id="password"
+                        type="password"
+                        formControlName="password" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+        @if (errorMessage) {
+        <div class="error">
+            {{ errorMessage }}
+        </div>
+        }
+        <div class="col-12 flex-column">
+            <button
+                class="login-button"
+                nz-button
+                nzType="primary"
+                type="submit"
+                [disabled]="loading">
+                Connexion
+            </button>
+        </div>
+        <div class="d-flex justify-content-end">
+            <a
+                class="mt-2"
+                [routerLink]="['/auth', 'forgot-password']"
+                >Mot de passe oublié</a
+            >
+        </div>
+    </div>
+</form>

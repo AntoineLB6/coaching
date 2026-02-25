@@ -1,0 +1,448 @@
+@import '../../../../../style-variables.less';
+
+@hero-bg: linear-gradient(165deg, @text-main 0%, #3d3832 50%, @text-main 100%);
+@card-bg-local: @bg-card;
+@card-border: @border-light;
+@avatar-bg: rgba(255, 255, 255, 0.12);
+@text-hero: @bg-main;
+@accent: @primary;
+
+.profile-page {
+    min-height: 100%;
+    background: @bg-soft;
+}
+
+.profile-hero {
+    position: relative;
+    padding: 4rem 2rem 5rem;
+    overflow: hidden;
+}
+
+.profile-hero-bg {
+    position: absolute;
+    inset: 0;
+    background: @hero-bg;
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 80% 50% at 50% 100%, fade(@border-light, 8%) 0%, transparent 70%);
+        pointer-events: none;
+    }
+}
+
+.profile-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.profile-avatar-input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.profile-avatar-btn {
+    cursor: pointer;
+    padding: 0;
+    border: none;
+    margin: 0 auto 1.5rem;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: scale(1.02);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    &:disabled,
+    &.profile-avatar--loading {
+        cursor: wait;
+        pointer-events: none;
+        opacity: 0.85;
+    }
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-avatar-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: @avatar-bg;
+    color: @text-hero;
+    font-size: 2.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.02em;
+}
+
+.profile-name {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: @text-hero;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.profile-email {
+    margin: 0;
+    font-size: 1rem;
+    color: fade(@bg-main, 85%);
+}
+
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.subscription-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    border: 1px solid;
+    transition: all 0.2s ease;
+
+    .anticon {
+        font-size: 0.9rem;
+    }
+
+    &--basic {
+        background: fade(@text-muted, 20%);
+        border-color: fade(@text-muted, 40%);
+        color: fade(@bg-main, 90%);
+    }
+
+    &--pro {
+        background: fade(@info, 25%);
+        border-color: fade(@info, 50%);
+        color: fade(@bg-main, 95%);
+    }
+
+    &--premium {
+        background: fade(@secondary, 25%);
+        border-color: fade(@secondary, 50%);
+        color: fade(@bg-main, 95%);
+    }
+
+    &--inactive {
+        background: fade(@text-muted, 15%);
+        border-color: fade(@text-muted, 30%);
+        color: fade(@bg-main, 70%);
+        opacity: 0.8;
+    }
+}
+
+.subscription-badge-label {
+    font-weight: 600;
+}
+
+.subscription-badge-status {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    font-weight: 500;
+    margin-left: 0.25rem;
+}
+
+.credits-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: fade(@secondary, 20%);
+    border: 1px solid fade(@secondary, 40%);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: fade(@bg-main, 95%);
+    font-family: inherit;
+
+    .anticon {
+        font-size: 0.9rem;
+        color: @secondary;
+    }
+}
+
+.credits-badge-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: @secondary;
+}
+
+.credits-badge-label {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+.profile-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    color: fade(@bg-main, 90%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: @border-radius-button;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    .anticon {
+        font-size: 0.95rem;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.5);
+        color: @bg-main;
+    }
+}
+
+.profile-main {
+    padding: 2rem 1.5rem 4rem;
+    margin-top: 0;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    background: @card-bg-local;
+    border-radius: @border-radius-card;
+    border: 1px solid @card-border;
+    box-shadow: @box-shadow-card;
+    overflow: hidden;
+
+    &--wide {
+        grid-column: 1;
+    }
+
+    &--full {
+        grid-column: 1;
+    }
+}
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid @card-border;
+    background: @bg-soft;
+}
+
+.profile-card-icon {
+    font-size: 1.25rem;
+    color: @accent;
+}
+
+.profile-card-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: @text-main;
+    letter-spacing: -0.01em;
+}
+
+.profile-card-body {
+    padding: 1.5rem;
+
+    &--subscription {
+        padding: 1.5rem 1.5rem 1.75rem;
+    }
+}
+
+.subscription-desc {
+    margin: 0 0 1.25rem;
+    font-size: 0.95rem;
+    color: @text-secondary;
+    line-height: 1.5;
+}
+
+.subscription-error {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: fade(@error, 10%);
+    border-radius: @border-radius-base;
+    font-size: 0.9rem;
+    color: @error;
+    line-height: 1.45;
+}
+
+.subscription-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: @accent;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+        color: @primary-hover;
+    }
+}
+
+.subscription-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: @border-radius-button;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border: none;
+    font-family: inherit;
+
+    &--primary {
+        background: @accent;
+        color: #fff;
+
+        &:hover:not(:disabled) {
+            background: @primary-hover;
+            transform: translateY(-1px);
+            box-shadow: @box-shadow-card;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    &--secondary {
+        background: transparent;
+        color: @accent;
+        border: 1px solid @border-light;
+
+        &:hover {
+            background: @bg-soft;
+            border-color: @accent;
+        }
+    }
+}
+
+.btn-loading {
+    font-style: italic;
+    opacity: 0.9;
+}
+
+// Form overrides inside profile cards
+::ng-deep .profile-card-body {
+    .ant-form-item {
+        margin-bottom: 1rem;
+    }
+
+    .ant-form-item-label > label {
+        font-weight: 500;
+        color: @text-main;
+    }
+
+    .ant-input {
+        border-radius: @border-radius-button;
+        border-color: @card-border;
+    }
+
+    .ant-btn-primary {
+        background: @accent;
+        border-color: @accent;
+        border-radius: @border-radius-button;
+        font-weight: 600;
+
+        &:hover:not(:disabled) {
+            background: @primary-hover;
+            border-color: @primary-hover;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .profile-hero {
+        padding: 5rem 2rem 6rem;
+    }
+
+    .profile-avatar {
+        width: 140px;
+        height: 140px;
+        font-size: 3rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .profile-name {
+        font-size: 2.25rem;
+    }
+
+    .profile-main {
+        padding: 2.5rem 2rem 4rem;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 1.75rem;
+    }
+
+    .profile-card--wide {
+        grid-column: 1;
+    }
+
+    .profile-card:not(.profile-card--wide):not(.profile-card--full) {
+        grid-column: 2;
+        grid-row: 1 / span 1;
+    }
+
+    .profile-card--full {
+        grid-column: 1 / -1;
+    }
+}

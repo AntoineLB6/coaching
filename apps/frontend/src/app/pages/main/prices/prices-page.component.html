@@ -1,0 +1,93 @@
+<div class="subscription-container">
+    <!-- Header global -->
+    <div class="page-header">
+        <h1 class="page-title">NOS OFFRES</h1>
+        <p class="page-subtitle">Abonnez-vous ou achetez des crédits selon vos besoins</p>
+        <div class="page-divider"></div>
+    </div>
+
+    <div class="offers-layout">
+        <!-- Section Abonnements (gauche) -->
+        <section class="subscription-section">
+            <div class="section-label">
+                <span class="label-icon">★</span>
+                <span class="label-text">Abonnements</span>
+                <span class="label-badge">Recommandé</span>
+            </div>
+
+            <div class="subscription-grid">
+                @for (subscription of subscriptions; track subscription.productId) {
+                <div class="subscription-card">
+                    <div class="subscription-card-header">
+                        <h2 class="subscription-name">{{ subscription.productName }}</h2>
+                    </div>
+                    <div class="subscription-price-section">
+                        <div class="subscription-price">
+                            <span class="price-amount">{{ formatPrice(subscription.amount, subscription.currency) }}</span>
+                            @if (subscription.interval) {
+                            <span class="price-interval">/ {{ formatInterval(subscription.interval) }}</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="subscription-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Accès complet</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Support prioritaire</span>
+                        </div>
+                    </div>
+                    <button class="subscription-button" (click)="purchaseProduct(subscription)">
+                        S'abonner
+                    </button>
+                </div>
+                }
+            </div>
+        </section>
+
+        <!-- Séparateur vertical -->
+        <div class="vertical-separator">
+            <div class="separator-line"></div>
+            <span class="separator-text">OU</span>
+            <div class="separator-line"></div>
+        </div>
+
+        <!-- Section Packs (droite) -->
+        <section class="pack-section">
+            <div class="section-label">
+                <span class="label-icon">◆</span>
+                <span class="label-text">Packs de crédits</span>
+                <span class="label-badge secondary">Sans engagement</span>
+            </div>
+
+            <div class="pack-grid">
+                @for (pack of packs; track pack.productId) {
+                <div class="pack-card" (click)="purchaseProduct(pack)">
+                    <div class="pack-credits">
+                        <span class="credits-number">{{ pack.credits }}</span>
+                        <span class="credits-label">crédits</span>
+                    </div>
+                    <div class="pack-price">
+                        <span class="price-amount">{{ formatPrice(pack.amount, pack.currency) }}</span>
+                    </div>
+                    @if (pack.credits && pack.credits > 0) {
+                    <div class="price-per-credit">
+                        {{ formatPrice(pack.amount / pack.credits, pack.currency) }}/crédit
+                    </div>
+                    }
+                    <button class="pack-button">
+                        Acheter
+                    </button>
+                </div>
+                }
+            </div>
+
+            <div class="pack-info">
+                <span class="info-icon">ℹ</span>
+                <span>Crédits utilisables immédiatement, validité illimitée</span>
+            </div>
+        </section>
+    </div>
+</div>

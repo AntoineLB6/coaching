@@ -1,0 +1,95 @@
+@import '../../../../style-variables.less';
+
+:host {
+    ::ng-deep .ant-form-vertical .ant-form-item-label > label {
+        color: @text-main !important;
+        margin-left: @spacing-md !important;
+        font-weight: 500;
+    }
+}
+
+form {
+    padding: @spacing-xxl;
+    max-width: 400px;
+    width: 100%;
+
+    h2 {
+        color: @text-main !important;
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: @spacing-xl;
+        text-align: center;
+    }
+
+    input {
+        color: @text-main !important;
+        width: 100%;
+        padding: @spacing-sm @spacing-md;
+        border-radius: @border-radius-button;
+        background-color: @bg-card;
+        border: 1px solid @border-light;
+        font-size: 14px;
+        transition: all 0.2s ease;
+
+        &::placeholder {
+            color: @text-muted;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: @primary;
+            box-shadow: 0 0 0 3px fade(@primary, 15%);
+        }
+    }
+
+    .login-button {
+        width: 100%;
+        background-color: @btn-primary-bg;
+        border: none !important;
+        color: @btn-primary-color;
+        border-radius: @border-radius-button;
+        padding: @spacing-sm @spacing-lg;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        margin-top: @spacing-md;
+
+        &:hover:not(:disabled) {
+            background-color: @primary-hover;
+            transform: translateY(-1px);
+            box-shadow: @box-shadow-card;
+        }
+    }
+
+    .error-tip {
+        margin-left: @spacing-md;
+        color: @error;
+        font-size: 12px;
+    }
+
+    a {
+        position: relative;
+        color: @text-main;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 500;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: @primary;
+            transition: width 0.25s ease;
+        }
+
+        &:hover {
+            color: @primary;
+            &::after {
+                width: 100%;
+            }
+        }
+    }
+}

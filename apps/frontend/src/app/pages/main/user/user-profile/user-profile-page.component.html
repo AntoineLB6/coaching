@@ -1,0 +1,114 @@
+<div class="profile-page">
+    <header class="profile-hero">
+        <div class="profile-hero-bg"></div>
+        <div class="profile-hero-content">
+            <input
+                #fileInput
+                type="file"
+                accept="image/jpeg,image/png,image/gif"
+                class="profile-avatar-input"
+                (change)="onPictureSelected($event)" />
+            <button
+                type="button"
+                class="profile-avatar profile-avatar-btn"
+                [class.profile-avatar--loading]="pictureUploading"
+                [disabled]="pictureUploading"
+                (click)="fileInput.click()"
+                [attr.aria-label]="'Changer la photo de profil'">
+                @if (getPictureUrl()) {
+                    <img [src]="getPictureUrl()" alt="" class="profile-avatar-img" />
+                } @else {
+                    <span class="profile-avatar-initials">{{ getInitials() }}</span>
+                }
+            </button>
+            <h1 class="profile-name">
+                {{ user?.firstName }} {{ user?.lastName }}
+            </h1>
+            <p class="profile-email">{{ user?.email }}</p>
+            <div class="profile-badges">
+                @if (stripeUser) {
+                    <div class="subscription-badge" [ngClass]="getSubscriptionBadgeClass()">
+                        <span nz-icon [nzType]="stripeUser.isActive ? 'check-circle' : 'close-circle'" nzTheme="outline"></span>
+                        <span class="subscription-badge-label">{{ getSubscriptionLabel() }}</span>
+                        @if (stripeUser && !stripeUser.isActive) {
+                            <span class="subscription-badge-status">Inactif</span>
+                        }
+                    </div>
+                }
+                @if (stripeUser) {
+                    <div class="credits-badge">
+                        <span nz-icon nzType="star" nzTheme="fill"></span>
+                        <span class="credits-badge-value">{{ stripeUser.remainingCredits ?? 0 }}</span>
+                        <span class="credits-badge-label">crédit{{ stripeUser.remainingCredits > 1 ? 's' : '' }}</span>
+                    </div>
+                }
+            </div>
+            <button type="button" class="profile-logout" (click)="logout()">
+                <span nz-icon nzType="logout" nzTheme="outline"></span>
+                Déconnexion
+            </button>
+        </div>
+    </header>
+
+    <main class="profile-main">
+        <div class="profile-grid">
+            <section class="profile-card profile-card--wide">
+                <div class="profile-card-header">
+                    <span nz-icon nzType="user" nzTheme="outline" class="profile-card-icon"></span>
+                    <h2 class="profile-card-title">Informations personnelles</h2>
+                </div>
+                <div class="profile-card-body">
+                    <spr-user-profile-form
+                        [user]="user"
+                        [hideTitle]="true"
+                        (userSaved)="onProfileSaved()" />
+                </div>
+            </section>
+
+            <section class="profile-card">
+                <div class="profile-card-header">
+                    <span nz-icon nzType="lock" nzTheme="outline" class="profile-card-icon"></span>
+                    <h2 class="profile-card-title">Sécurité</h2>
+                </div>
+                <div class="profile-card-body">
+                    <spr-user-edit-password-form [hideTitle]="true" />
+                </div>
+            </section>
+
+            <section class="profile-card profile-card--full">
+                <div class="profile-card-header">
+                    <span nz-icon nzType="credit-card" nzTheme="outline" class="profile-card-icon"></span>
+                    <h2 class="profile-card-title">Abonnement & facturation</h2>
+                </div>
+                <div class="profile-card-body profile-card-body--subscription">
+                    <p class="subscription-desc">
+                        Gérez votre abonnement, vos moyens de paiement et consultez vos factures sur le portail sécurisé Stripe.
+                    </p>
+                    @if (billingPortalError) {
+                        <div class="subscription-error">
+                            {{ billingPortalError }}
+                            <a routerLink="/subscription" class="subscription-link">Voir les formules d’abonnement</a>
+                        </div>
+                    }
+                    <div class="subscription-actions">
+                        <button
+                            type="button"
+                            class="profile-btn profile-btn--primary"
+                            [disabled]="billingPortalLoading"
+                            (click)="openBillingPortal()">
+                            @if (billingPortalLoading) {
+                                <span class="btn-loading">Chargement…</span>
+                            } @else {
+                                <span nz-icon nzType="setting" nzTheme="outline"></span>
+                                Gérer mon abonnement
+                            }
+                        </button>
+                        <a routerLink="/subscription" class="profile-btn profile-btn--secondary">
+                            Voir les formules
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>

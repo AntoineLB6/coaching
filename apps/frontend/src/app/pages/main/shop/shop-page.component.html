@@ -1,0 +1,22 @@
+<div class="services-container">
+    <div class="services-header">
+        <h1 class="services-title">SERVICES</h1>
+        <div class="services-divider"></div>
+    </div>
+
+    <div class="services-grid">
+        @for (product of products; track product.productId) {
+        <div class="service-card">
+            <div class="service-image-container">
+                <div class="service-image">
+                    <!-- Placeholder pour l'image - à remplacer par une vraie image -->
+                </div>
+            </div>
+            <h2 class="service-title">{{ product.productName }}</h2>
+            <div class="service-price">{{ formatPrice(product.amount, product.currency) }}</div>
+            <button class="service-button" (click)="bookProduct(product)">Réserver</button>
+            <a href="#" class="service-link" routerLink="/subscription">Découvrir les formules</a>
+        </div>
+        }
+    </div>
+</div>

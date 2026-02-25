@@ -1,0 +1,37 @@
+<spr-appointement-calendar-header
+    class="d-block mt-4"
+    [(view)]="view"
+    [(viewDate)]="viewDate" />
+
+@switch (view) { @case ('month') {
+<mwl-calendar-month-view
+    [viewDate]="viewDate"
+    [weekStartsOn]="weekStartsOn"
+    [events]="events"
+    (eventClicked)="openModal($event.event)"
+    [cellTemplate]="appointementCellTemplate ?? empty">
+</mwl-calendar-month-view>
+} @case ('week') {
+<mwl-calendar-week-view
+    [viewDate]="viewDate"
+    [dayStartHour]="8"
+    [dayEndHour]="20"
+    [weekStartsOn]="weekStartsOn"
+    [tooltipTemplate]="empty"
+    (eventClicked)="openModal($event.event)"
+    [events]="events">
+</mwl-calendar-week-view>
+} @case ('day') {
+<mwl-calendar-day-view
+    [viewDate]="viewDate"
+    [dayStartHour]="8"
+    [dayEndHour]="20"
+    [tooltipTemplate]="empty"
+    (eventClicked)="openModal($event.event)"
+    [events]="events">
+</mwl-calendar-day-view>
+} }
+
+<spr-appointement-calendar-cell />
+
+<ng-template #empty></ng-template>

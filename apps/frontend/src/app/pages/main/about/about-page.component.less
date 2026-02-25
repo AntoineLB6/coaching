@@ -1,0 +1,253 @@
+@import '../../../../style-variables.less';
+
+.about-container {
+    background: @text-main;
+    color: #ffffff;
+    min-height: calc(100vh - 80px);
+}
+
+.about-hero {
+    display: flex;
+    min-height: 60vh;
+    
+    .hero-image {
+        flex: 1;
+        background: linear-gradient(135deg, @secondary 0%, @bg-main 50%, @bg-soft 100%);
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 40%, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.05) 60%, transparent 60%);
+        }
+    }
+
+    .hero-content {
+        flex: 1;
+        padding: 4rem 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0 0 1rem 0;
+            color: #ffffff;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0 0 2rem 0;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        .hero-text {
+            p {
+                font-size: 1rem;
+                line-height: 1.8;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                color: rgba(255, 255, 255, 0.9);
+                margin: 0 0 1.5rem 0;
+                
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+}
+
+.about-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    
+    .service-block {
+        display: flex;
+        width: 50%;
+        min-height: 400px;
+        
+        &.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .service-image {
+            flex: 1;
+            min-width: 300px;
+            background-size: cover;
+            background-position: center;
+            
+            &:nth-of-type(1) {
+                background: linear-gradient(135deg, @bg-soft 0%, @border-light 100%);
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    background: 
+                        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.08) 0%, transparent 70%);
+                }
+            }
+            
+            &:nth-of-type(2) {
+                background: linear-gradient(135deg, @secondary 0%, @border-light 50%, @info 100%);
+            }
+            
+            &:nth-of-type(3) {
+                background: linear-gradient(135deg, @bg-main 0%, @bg-soft 100%);
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    background: 
+                        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.02) 10px, rgba(0, 0, 0, 0.02) 20px);
+                }
+            }
+            
+            &:nth-of-type(4) {
+                background: linear-gradient(135deg, @primary-active 0%, @primary 100%);
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    background: 
+                        radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+                }
+            }
+            
+            &:nth-of-type(5) {
+                background: linear-gradient(135deg, @secondary 0%, @border-light 100%);
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    background: 
+                        repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(0, 0, 0, 0.03) 20px, rgba(0, 0, 0, 0.03) 40px);
+                }
+            }
+            
+            &:nth-of-type(6) {
+                background: linear-gradient(135deg, @bg-main 0%, @border-light 50%, @bg-soft 100%);
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    background: 
+                        radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+                        repeating-linear-gradient(60deg, transparent, transparent 15px, rgba(0, 0, 0, 0.02) 15px, rgba(0, 0, 0, 0.02) 30px);
+                }
+            }
+        }
+
+        .service-content {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: @text-main;
+
+            .service-title {
+                font-size: 1.5rem;
+                font-weight: 700;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                margin: 0 0 1.5rem 0;
+                color: #ffffff;
+                text-transform: capitalize;
+            }
+
+            .service-description {
+                font-size: 1rem;
+                line-height: 1.8;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                color: rgba(255, 255, 255, 0.85);
+                margin: 0;
+            }
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-hero {
+        flex-direction: column;
+        
+        .hero-image {
+            min-height: 40vh;
+        }
+        
+        .hero-content {
+            padding: 3rem 2rem;
+        }
+    }
+    
+    .about-services {
+        .service-block {
+            width: 100%;
+            flex-direction: column !important;
+            
+            &.reverse {
+                flex-direction: column !important;
+            }
+            
+            .service-image {
+                min-height: 300px;
+                min-width: 100%;
+            }
+            
+            .service-content {
+                padding: 2rem;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero {
+        .hero-content {
+            padding: 2rem 1.5rem;
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+        }
+    }
+    
+    .about-services {
+        .service-block {
+            .service-content {
+                padding: 1.5rem;
+                
+                .service-title {
+                    font-size: 1.25rem;
+                }
+                
+                .service-description {
+                    font-size: 0.95rem;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+<spr-main-title
+    [label]="'Mes produits'"
+    [btnLabel]="'Synchroniser Stripe'"
+    [showButton]="true"
+    (btnClick)="syncStripe()" />
+
+<div class="tabs-container">
+    <nz-tabset 
+        [nzSelectedIndex]="selectedTabIndex" 
+        (nzSelectedIndexChange)="onTabChange($event)"
+        nzType="card">
+        @for (tab of tabs; track tab.type) {
+        <nz-tab [nzTitle]="tab.label">
+            <spr-product-table [productType]="tab.type" />
+        </nz-tab>
+        }
+    </nz-tabset>
+</div>
